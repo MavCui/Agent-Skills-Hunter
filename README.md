@@ -231,6 +231,7 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 |-------|-------------|----------|
 | **[notebooklm](./integration/notebooklm/)** | Query Google NotebookLM for source-grounded answers via browser automation | `scripts` |
 | **[x-article-publisher](./integration/x-article-publisher/)** | Publish Markdown articles to X (Twitter) Articles with proper formatting | `scripts` |
+| **[xquik-social-data](./integration/xquik-social-data/)** | Gather source-backed X data through Xquik REST, MCP, exports, and webhook workflows | |
 | **[doc-sync-tool](./integration/doc-sync-tool/)** | Auto-sync Agents.md, claude.md, gemini.md files across projects | `scripts` |
 | **[daily-news](./integration/daily-news/)** | Three-phase daily news report generator: fetch metadata, generate summaries, output reports. Custom sources supported | `scripts` `references` |
 | **[web-access](./integration/web-access/)** | Enable AI agents to truly browse the web: smart channel selection from WebSearch to WebFetch to browser CDP mode | `scripts` `references` |

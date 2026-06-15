@@ -17,7 +17,7 @@ This catalog provides multiple ways to discover the right skill for your needs.
 | 🐛 Debugging & Quality | systematic-debugging, test-driven-development, verification-before-completion, receiving-code-review, requesting-code-review | 5 |
 | 🤖 Agent Orchestration | dispatching-parallel-agents, subagent-driven-development, using-superpowers, writing-skills | 4 |
 | 🔧 Git & Workflow | using-git-worktrees, finishing-a-development-branch | 2 |
-| 🔗 Integration | notebooklm, x-article-publisher, doc-sync-tool, daily-news, web-access | 5 |
+| 🔗 Integration | notebooklm, x-article-publisher, xquik-social-data, doc-sync-tool, daily-news, web-access | 6 |
 | 🔺 Vercel Official | vercel-deploy, vercel-react-best-practices, vercel-web-design-guidelines | 3 |
 
 ---
@@ -93,7 +93,7 @@ These skills include executable helper scripts:
 
 ## By Agent Compatibility
 
-All 51 skills are compatible with any agent that supports the SKILL.md standard. Skills have been specifically tested with:
+All 52 skills are compatible with any agent that supports the SKILL.md standard. Skills have been specifically tested with:
 
 | Agent | All Skills | Notes |
 |-------|-----------|-------|
@@ -160,10 +160,10 @@ All 51 skills are compatible with any agent that supports the SKILL.md standard.
 
 | Metric | Value |
 |--------|-------|
-| Total Skills | 51 |
-| Skills with Scripts | 25 (49%) |
-| Skills with Templates | 14 (29%) |
-| Skills with References | 9 (18%) |
+| Total Skills | 52 |
+| Skills with Scripts | 25 (48%) |
+| Skills with Templates | 14 (27%) |
+| Skills with References | 9 (17%) |
 | Categories | 11 |
 | Supported Languages | 6 |
 | Compatible IDEs | 11+ |
