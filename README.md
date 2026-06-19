@@ -294,6 +294,7 @@ Verified community-maintained skills and collections worth exploring:
 | [gotalab/skillport](https://github.com/gotalab/skillport) | Skills distribution via CLI or MCP |
 | [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) | 50+ verified skills for Claude Code and Claude.ai |
 | [transloadit/skills](https://github.com/transloadit/skills) | Media processing: video encoding, image manipulation, OCR |
+| [nowork-studio/NotFair](https://github.com/nowork-studio/NotFair) | Claude Code skills for SEO, Google Ads, and Meta Ads — connects to live data via Google Ads MCP, Meta Ads MCP, Google Search Console MCP, and Google Analytics (GA4) MCP |
 
 ---
 
