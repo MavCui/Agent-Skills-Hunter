@@ -199,6 +199,8 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[brainstorming](./planning/brainstorming/)** | 实施前探索用户意图、需求和设计 | |
 | **[chat-compactor](./planning/chat-compactor/)** | 生成会话摘要以实现 AI Agent 跨会话连续性 | |
 
+| **[find-my-goal](./planning/find-my-goal/)** | 零门槛 /goal 起草器：把模糊愿望变成带可执行验收判据、预算和停止条件的强目标 | `references` |
+
 ### 🐛 调试与质量
 
 | 技能 | 描述 | 包含 |
