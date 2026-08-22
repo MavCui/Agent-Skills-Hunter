@@ -235,6 +235,12 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[daily-news](./integration/daily-news/)** | 每日资讯日报生成器：三阶段工作流（获取元数据→生成摘要→输出日报），支持自定义信源 | `scripts` `references` |
 | **[web-access](./integration/web-access/)** | 让 AI Agent 真正能上网：智能通道选择（WebSearch→WebFetch→浏览器 CDP），持久化登录态 | `scripts` `references` |
 
+### 🏃 健康与健身
+
+| Skill | 描述 | 包含 |
+|-------|------|------|
+| **[kaiji-fitness-coach](./health/kaiji-fitness-coach/)** | 全流程 AI 健身私教：训练计划、动作教学、数据分析、营养指导与进阶周期化，基于 free-exercise-db（800+ 动作） | `scripts` `references` |
+
 ### 🔺 Vercel 官方
 
 | 技能 | 描述 | 包含 |
