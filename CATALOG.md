@@ -15,6 +15,7 @@ This catalog provides multiple ways to discover the right skill for your needs.
 | 🔍 SEO & Performance | google-official-seo-guide, web-performance-seo | 2 |
 | 🧠 Planning & Workflow | planning-with-files, writing-plans, executing-plans, brainstorming, chat-compactor | 5 |
 | 🐛 Debugging & Quality | systematic-debugging, test-driven-development, verification-before-completion, receiving-code-review, requesting-code-review | 5 |
+| 🏃 Health & Fitness | kaiji-fitness-coach | 1 |
 | 🤖 Agent Orchestration | dispatching-parallel-agents, subagent-driven-development, using-superpowers, writing-skills | 4 |
 | 🔧 Git & Workflow | using-git-worktrees, finishing-a-development-branch | 2 |
 | 🔗 Integration | notebooklm, x-article-publisher, doc-sync-tool, daily-news, web-access | 5 |

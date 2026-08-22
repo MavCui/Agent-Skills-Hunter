@@ -235,6 +235,12 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[daily-news](./integration/daily-news/)** | Three-phase daily news report generator: fetch metadata, generate summaries, output reports. Custom sources supported | `scripts` `references` |
 | **[web-access](./integration/web-access/)** | Enable AI agents to truly browse the web: smart channel selection from WebSearch to WebFetch to browser CDP mode | `scripts` `references` |
 
+### 🏃 Health & Fitness
+
+| Skill | Description | Includes |
+|-------|-------------|----------|
+| **[kaiji-fitness-coach](./health/kaiji-fitness-coach/)** | Full-cycle AI fitness coach: training plans, exercise tutorials, data analysis, nutrition guidance and periodization, built on the free-exercise-db (800+ exercises) | `scripts` `references` |
+
 ### 🔺 Vercel Official
 
 | Skill | Description | Includes |
