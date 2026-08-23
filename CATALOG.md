@@ -13,7 +13,7 @@ This catalog provides multiple ways to discover the right skill for your needs.
 | 📝 Obsidian Knowledge | obsidian-helper, obsidian-bases, obsidian-markdown, project-to-obsidian, json-canvas | 5 |
 | 🛠️ Development | mcp-builder, webapp-testing, web-artifacts-builder, skill-creator, deploying-to-production, internationalizing-websites | 6 |
 | 🔍 SEO & Performance | google-official-seo-guide, web-performance-seo | 2 |
-| 🧠 Planning & Workflow | planning-with-files, writing-plans, executing-plans, brainstorming, chat-compactor | 5 |
+| 🧠 Planning & Workflow | planning-with-files, writing-plans, executing-plans, brainstorming, chat-compactor, find-my-goal | 6 |
 | 🐛 Debugging & Quality | systematic-debugging, test-driven-development, verification-before-completion, receiving-code-review, requesting-code-review | 5 |
 | 🤖 Agent Orchestration | dispatching-parallel-agents, subagent-driven-development, using-superpowers, writing-skills | 4 |
 | 🔧 Git & Workflow | using-git-worktrees, finishing-a-development-branch | 2 |

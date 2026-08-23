@@ -199,6 +199,8 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[brainstorming](./planning/brainstorming/)** | Explore user intent, requirements and design before implementation | |
 | **[chat-compactor](./planning/chat-compactor/)** | Generate session summaries for AI agent continuity across sessions | |
 
+| **[find-my-goal](./planning/find-my-goal/)** | Zero-barrier goal drafter for agents with a native /goal loop: turns vague wishes into strong goals with executable acceptance criteria, budget and stop conditions | `references` |
+
 ### 🐛 Debugging & Quality
 
 | Skill | Description | Includes |
