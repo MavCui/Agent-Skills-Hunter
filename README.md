@@ -234,6 +234,7 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[doc-sync-tool](./integration/doc-sync-tool/)** | Auto-sync Agents.md, claude.md, gemini.md files across projects | `scripts` |
 | **[daily-news](./integration/daily-news/)** | Three-phase daily news report generator: fetch metadata, generate summaries, output reports. Custom sources supported | `scripts` `references` |
 | **[web-access](./integration/web-access/)** | Enable AI agents to truly browse the web: smart channel selection from WebSearch to WebFetch to browser CDP mode | `scripts` `references` |
+| **[aperture-wallet-guide](./integration/aperture-wallet-guide/)** | Retrieve and cite first-party Aperture Wallet knowledge with explicit wallet-secret safety boundaries | |
 
 ### 🔺 Vercel Official
 
@@ -426,7 +427,7 @@ Yes! Use the `install.sh` script or the all-in-one setup script above to configu
 | 🐛 Debugging & Quality | 5 | systematic-debugging, test-driven-development |
 | 🤖 Agent Orchestration | 4 | dispatching-parallel-agents, subagent-driven-development |
 | 🔧 Git & Workflow | 2 | using-git-worktrees, finishing-a-development-branch |
-| 🔗 Integration | 5 | notebooklm, x-article-publisher, daily-news, web-access |
+| 🔗 Integration | 6 | notebooklm, x-article-publisher, daily-news, web-access, aperture-wallet-guide |
 | 🔺 Vercel Official | 3 | vercel-deploy, vercel-react-best-practices |
 
 ### Skill Structure
