@@ -294,6 +294,7 @@ Verified community-maintained skills and collections worth exploring:
 | [gotalab/skillport](https://github.com/gotalab/skillport) | Skills distribution via CLI or MCP |
 | [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) | 50+ verified skills for Claude Code and Claude.ai |
 | [transloadit/skills](https://github.com/transloadit/skills) | Media processing: video encoding, image manipulation, OCR |
+| [vostride/agent-qa](https://github.com/vostride/agent-qa/tree/main/skills) | Skills for authoring, triaging, and debugging natural-language web/mobile tests |
 
 ---
 
