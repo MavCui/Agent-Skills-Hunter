@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/readme-cover.webp" alt="Agent Skills Hunter: a ring of blue keys with one in coral" width="100%">
+</p>
+
 # Agent Skills Hunter
 
 **47 個の Agent スキルを 1 つのリポジトリに収録。IDE ごとにコマンドで有効・無効を切り替えられます。**

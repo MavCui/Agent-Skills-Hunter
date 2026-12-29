@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/readme-cover.webp" alt="Agent Skills Hunter: a ring of blue keys with one in coral" width="100%">
+</p>
+
 # Agent Skills Hunter
 
 **47 skills para agentes en un solo repositorio, con una CLI que activa o desactiva cada una por IDE.**

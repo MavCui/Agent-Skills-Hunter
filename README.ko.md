@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/readme-cover.webp" alt="Agent Skills Hunter: a ring of blue keys with one in coral" width="100%">
+</p>
+
 # Agent Skills Hunter
 
 **47개의 Agent 스킬을 한 저장소에 모았습니다. IDE별로 명령 하나로 켜고 끌 수 있습니다.**

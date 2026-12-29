@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/readme-cover.webp" alt="Agent Skills Hunter: a ring of blue keys with one in coral" width="100%">
+</p>
+
 # Agent Skills Hunter
 
 **47 個 Agent 技能集中在一個儲存庫，用一條命令按 IDE 開啟或關閉。**

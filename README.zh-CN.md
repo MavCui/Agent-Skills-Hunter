@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/readme-cover-zh.webp" alt="Agent Skills Hunter：一串蓝色钥匙，其中一把是珊瑚色" width="100%">
+</p>
+
 # Agent Skills Hunter
 
 **47 个 Agent 技能集中在一个仓库，用一条命令按 IDE 开启或关闭。**
