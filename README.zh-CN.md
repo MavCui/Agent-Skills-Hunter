@@ -4,130 +4,74 @@
 
 # Agent Skills Hunter
 
-**47 个 Agent 技能集中在一个仓库，用一条命令按 IDE 开启或关闭。**
+[English](./README.md) · **简体中文** · [繁體中文](./README.zh-TW.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md)
 
-[English](./README.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md) | [Español](./README.es.md)
+**47 个 Agent 技能，收在一个仓库里，每个 IDE 单独开关。**
 
-![Stars](https://img.shields.io/github/stars/MavCui/Agent-Skills-Hunter?style=flat-square)
+多数技能合集收的是链接，这里收的是技能本身：47 个文件夹，各有自己的 `SKILL.md`、脚本和参考资料，再配一个小巧的命令行工具，接到十种编程 Agent 上。
 
-> 各技能沿用原作者的许可条款，来源见[英文说明](./README.md#-sources-and-licenses)。`docx`、`pdf`、`pptx`、`xlsx` 因许可限制未收录，请从 [anthropics/skills](https://github.com/anthropics/skills) 获取。
+<p align="center">
+  <img src="./assets/figure-periodic-table-zh.svg" alt="技能周期表：47 个技能分 11 组，设计 7、开发 6、规划 5、质量 5、Obsidian 5、集成 5、智能体 4、文档 3、Vercel 3、Git 2、SEO 2。其中 13 个带有 scripts 目录。" width="100%">
+</p>
 
----
+## 只打开用得上的
 
-## 目录
-
-- [什么是 Agent Skills？](#-什么是-agent-skills)
-- [为什么选择这个合集？](#-为什么选择这个合集)
-- [兼容的 AI 代理](#-兼容的-ai-代理)
-- [快速开始](#-快速开始)
-- [技能目录](#-技能目录)
-- [官方技能参考](#-官方技能参考)
-- [社区技能与合集](#-社区技能与合集)
-- [IDE/Agent 配置](#-ideagent-配置)
-- [官方教程与指南](#-官方教程与指南)
-- [常见问题](#-常见问题)
-- [参与贡献](#-参与贡献)
-- [许可证](#-许可证)
-- [Star 历史](#-star-历史)
-- [参考资料](#-参考资料)
-
----
-
-## 📖 什么是 Agent Skills？
-
-Agent Skills 是扩展 AI 编程代理能力的模块化指令包。每个技能是一个独立的文件夹，包含 `SKILL.md`（核心指令）以及可选的脚本、模板和参考文档。当你让 AI 代理执行任务时，它会动态加载相关技能并按照指令执行 — 无需微调、无需 API 更改、无需复杂配置。
-
-该标准受 Claude、Copilot、Codex、Gemini 等主流平台支持，技能可在所有兼容代理间通用。
-
----
-
-## 🌟 为什么选这个 — 而不是另一个链接列表
-
-互联网上有很多"awesome 列表"收集散落在 GitHub 各处的技能链接。**本项目采用完全不同的方式**：每个技能都在这里，完整实现，即取即用。
-
-| | 链接列表 | **本技能库** |
-|---|---|---|
-| **你得到什么** | 指向 50+ 外部仓库的 URL | **47 完整实现，一个仓库搞定** |
-| **脚本** | 自己去各个仓库找 | **13 个技能附带脚本** |
-| **模板** | 没有 | **部分技能附带模板** |
-| **安装** | 手动，逐个仓库 | **`skillctl` CLI — 一条命令** |
-| **管理** | 做不到 | **按 IDE、按技能启用/停用** |
-| **更新** | 每个仓库单独 `git pull` | **`skillctl update` — 一条命令** |
-| **质量** | 未经验证 | **CI 自动验证结构和元数据** |
-
-### 核心优势
-
-- **`skillctl` CLI** — 从终端搜索、启用、停用、更新技能，按 IDE 精确控制
-- **47 完整技能** — 不是链接。真实的 `SKILL.md` + 脚本 + 模板 + 参考文档，全在一个仓库
-- **支持 10 个 IDE** — Cursor、Claude Code、Copilot、VS Code、Codex、Windsurf、Gemini CLI 等
-- **按技能控制** — 不想要全部 47 个？按 IDE 只启用你需要的
-- **CI 验证** — GitHub Actions 验证每个 SKILL.md 的结构有效性
-- **6 种语言** — EN、简体中文、繁體中文、日本語、한국어、Español
-
----
-
-## 🔌 兼容的 AI 代理
-
-本合集兼容所有支持 Skill 标准的主流 AI 编码代理：
-
-| Agent | 技能路径 | 文档 |
-|-------|---------|------|
-| Claude Code | `~/.claude/skills/` | [code.claude.com/docs/en/skills](https://code.claude.com/docs/en/skills) |
-| Claude.ai | 通过 UI 上传 | [support.claude.com](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
-| GitHub Copilot | `.github/skills/` | [docs.github.com](https://docs.github.com/copilot/concepts/agents/about-agent-skills) |
-| VS Code | `.github/skills/` | [code.visualstudio.com](https://code.visualstudio.com/docs/copilot/customization/agent-skills) |
-| Codex (OpenAI) | `~/.codex/skills/` | [developers.openai.com](https://developers.openai.com/codex/skills) |
-| Antigravity (Google) | `~/.gemini/antigravity/skills/` | [antigravity.google](https://antigravity.google/docs/skills) |
-| Gemini CLI | `~/.gemini/skills/` | [geminicli.com](https://geminicli.com/docs/cli/skills/) |
-| Kiro | 项目级 Skills | [kiro.dev](https://kiro.dev/docs/skills/) |
-| Cursor | `~/.cursor/skills/` | 兼容 Skill 标准 |
-| Windsurf | `~/.codeium/windsurf/skills/` | 兼容 Skill 标准 |
-| OpenCode | `~/.config/opencode/skill/` | 兼容 Skill 标准 |
-| Amp | `~/.config/agents/skills/` | 兼容 Skill 标准 |
-
----
-
-## 🚀 快速开始
-
-### 1. 克隆并使用 `skillctl`（推荐）
-
-```bash
-git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/agent-skills
-cd ~/agent-skills
-
-# 查看所有可用技能
-./skillctl list
-
-# 为你的 IDE 配置技能
-./skillctl setup cursor        # 或：claude, copilot, codex, windsurf...
-./skillctl setup all           # 一次配置所有检测到的 IDE
-
-# 按需启用/停用单个技能
-./skillctl enable cursor mcp-builder
-./skillctl disable cursor canvas-design
-./skillctl search "testing"
-./skillctl status              # 查看各 IDE 的技能状态
-./skillctl update              # 从 GitHub 拉取最新版本
-```
-
-### 2. 交互式安装器
-
-```bash
-chmod +x install.sh && ./install.sh
-```
-
-### 3. 手动符号链接
+用不到的技能，也会占用 Agent 的阅读量。`skillctl` 先把全部技能接好，再由你按 IDE 逐个关掉。
 
 ```bash
 git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
+cd ~/.agents/skills
+
+./skillctl setup cursor
+./skillctl disable cursor canvas-design
+./skillctl search testing
+./skillctl update
+```
+
+关掉之后，用 `status` 查看还开着多少：
+
+```text
+$ ./skillctl status cursor
+
+Skill Status by IDE
+
+  cursor          46 / 47 enabled
+```
+
+技能以链接方式接入，没有复制，所以 `update` 一次，所有 IDE 同时更新，各自的开关保持不变。
+
+命令行支持：Amp、Antigravity、Claude Code、Codex、Copilot、Cursor、Gemini CLI、iFlow、OpenCode、Windsurf。
+
+<details>
+<summary>其他安装方式</summary>
+
+```bash
+# interactive
+./install.sh
+
+# by hand, one IDE
 mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 ```
 
----
+</details>
 
-## 📂 技能目录
+## 从遇到的情况开始选
 
-### 🎨 创意与设计
+| 情况 | 用这个 | 它会做什么 |
+|---|---|---|
+| 一个解释不清的 bug | [`systematic-debugging`](./quality/systematic-debugging/) | 先找根因，再动代码 |
+| 一个还很模糊的大功能 | [`brainstorming`](./planning/brainstorming/) | 先把意图和设计谈清楚 |
+| 一次会话做不完的工作 | [`planning-with-files`](./planning/planning-with-files/) | 把计划、发现和进度写进文件 |
+| Agent 总是过早说“完成了” | [`verification-before-completion`](./quality/verification-before-completion/) | 先给证据，再下结论 |
+| 想让 Agent 调用某个 API | [`mcp-builder`](./dev/mcp-builder/) | 为它做一个 MCP 服务 |
+| 界面看着千篇一律 | [`frontend-design`](./creative/frontend-design/) | 先定下一个明确的视觉方向 |
+
+## 全部 47 个技能
+
+点开一组，查看每个技能和它附带的内容。
+
+<details>
+<summary><strong>创意与设计</strong> · 7</summary>
 
 | 技能 | 描述 | 包含 |
 |------|------|------|
@@ -139,7 +83,10 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[slack-gif-creator](./creative/slack-gif-creator/)** | 创建为 Slack 优化的动画 GIF | `scripts` |
 | **[ui-ux-pro-max](./creative/ui-ux-pro-max/)** | 终极 UI/UX 设计智能：50+ 样式、97 配色方案、57 字体配对、99 UX 准则，支持 10 技术栈 | `scripts` `references` |
 
-### 📄 文档技能
+</details>
+
+<details>
+<summary><strong>文档技能</strong> · 3</summary>
 
 | 技能 | 描述 | 包含 |
 |------|------|------|
@@ -147,7 +94,10 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[internal-comms](./docs/internal-comms/)** | 编写内部通信：状态报告、简报、FAQ、事故报告 | `templates` |
 | **[github-release-assistant](./docs/github-release-assistant/)** | 生成双语 GitHub 发布文档（英文 + 中文） | `scripts` `templates` `references` |
 
-### 📝 Obsidian 知识管理
+</details>
+
+<details>
+<summary><strong>Obsidian 知识管理</strong> · 5</summary>
 
 | 技能 | 描述 | 包含 |
 |------|------|------|
@@ -157,7 +107,10 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[project-to-obsidian](./obsidian/project-to-obsidian/)** | 将代码项目转换为 Obsidian 知识库，自动生成 API 文档、架构和模块文档 | `scripts` `templates` |
 | **[json-canvas](./obsidian/json-canvas/)** | 创建 JSON Canvas 文件（.canvas），支持节点、边、组、流程图、思维导图 | |
 
-### 🛠️ 开发与技术
+</details>
+
+<details>
+<summary><strong>开发与技术</strong> · 6</summary>
 
 | 技能 | 描述 | 包含 |
 |------|------|------|
@@ -168,14 +121,20 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[deploying-to-production](./dev/deploying-to-production/)** | 自动化 GitHub 仓库创建和 Vercel 部署 | |
 | **[internationalizing-websites](./dev/internationalizing-websites/)** | 为 Next.js 添加多语言支持和 SEO 配置 | `scripts` `templates` |
 
-### 🔍 SEO 与性能
+</details>
+
+<details>
+<summary><strong>SEO 与性能</strong> · 2</summary>
 
 | 技能 | 描述 | 包含 |
 |------|------|------|
 | **[google-official-seo-guide](./seo/google-official-seo-guide/)** | 谷歌官方 SEO 指南：搜索优化、爬取、索引最佳实践 | `references` |
 | **[web-performance-seo](./seo/web-performance-seo/)** | 修复 PageSpeed/Lighthouse 可访问性问题以优化 SEO | |
 
-### 🧠 计划与工作流
+</details>
+
+<details>
+<summary><strong>计划与工作流</strong> · 5</summary>
 
 | 技能 | 描述 | 包含 |
 |------|------|------|
@@ -185,7 +144,10 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[brainstorming](./planning/brainstorming/)** | 实施前探索用户意图、需求和设计 | |
 | **[chat-compactor](./planning/chat-compactor/)** | 生成会话摘要以实现 AI Agent 跨会话连续性 | |
 
-### 🐛 调试与质量
+</details>
+
+<details>
+<summary><strong>调试与质量</strong> · 5</summary>
 
 | 技能 | 描述 | 包含 |
 |------|------|------|
@@ -195,7 +157,10 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[receiving-code-review](./quality/receiving-code-review/)** | 以技术严谨性处理代码审查反馈 | |
 | **[requesting-code-review](./quality/requesting-code-review/)** | 为已完成的工作请求全面的代码审查 | `templates` |
 
-### 🤖 Agent 编排
+</details>
+
+<details>
+<summary><strong>Agent 编排</strong> · 4</summary>
 
 | 技能 | 描述 | 包含 |
 |------|------|------|
@@ -204,14 +169,20 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[using-superpowers](./agent/using-superpowers/)** | 确定如何在对话中查找和使用技能 | |
 | **[writing-skills](./agent/writing-skills/)** | 在部署前创建、编辑和验证技能 | `scripts` `templates` `examples` |
 
-### 🔧 Git 与开发工作流
+</details>
+
+<details>
+<summary><strong>Git 与开发工作流</strong> · 2</summary>
 
 | 技能 | 描述 | 包含 |
 |------|------|------|
 | **[using-git-worktrees](./git-workflow/using-git-worktrees/)** | 为功能开发创建隔离的 git worktree | |
 | **[finishing-a-development-branch](./git-workflow/finishing-a-development-branch/)** | 引导完成：合并、PR 或清理选项 | |
 
-### 🔗 集成与自动化
+</details>
+
+<details>
+<summary><strong>集成与自动化</strong> · 5</summary>
 
 | 技能 | 描述 | 包含 |
 |------|------|------|
@@ -221,7 +192,10 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[daily-news](./integration/daily-news/)** | 每日资讯日报生成器：三阶段工作流（获取元数据→生成摘要→输出日报），支持自定义信源 | `scripts` `references` |
 | **[web-access](./integration/web-access/)** | 让 AI Agent 真正能上网：智能通道选择（WebSearch→WebFetch→浏览器 CDP），持久化登录态 | `scripts` `references` |
 
-### 🔺 Vercel 官方
+</details>
+
+<details>
+<summary><strong>Vercel 官方</strong> · 3</summary>
 
 | 技能 | 描述 | 包含 |
 |------|------|------|
@@ -229,13 +203,16 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[vercel-react-best-practices](./vercel/vercel-react-best-practices/)** | Vercel 工程团队出品的 45 条 React/Next.js 性能规则 | `rules` |
 | **[vercel-web-design-guidelines](./vercel/vercel-web-design-guidelines/)** | 审查 UI 代码是否符合 Web 界面准则，可访问性和 UX 审计 | |
 
----
+</details>
 
-## 📚 官方技能参考
+## 参考资料
+
+<details>
+<summary><strong>官方技能参考</strong></summary>
 
 这些是 AI 平台提供商的官方技能实现：
 
-### Anthropic (Claude)
+#### Anthropic (Claude)
 
 | 技能 | 描述 | 来源 |
 |------|------|------|
@@ -244,7 +221,7 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | pptx | 读取、生成和调整幻灯片、布局、模板 | [anthropics/skills](https://github.com/anthropics/skills) |
 | pdf | 从 PDF 提取文本、表格、元数据 | [anthropics/skills](https://github.com/anthropics/skills) |
 
-### OpenAI (Codex)
+#### OpenAI (Codex)
 
 | 技能范围 | 路径 | 建议用途 |
 |---------|------|---------|
@@ -253,7 +230,7 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | ADMIN | `/etc/codex/skills` | SDK 脚本、自动化技能 |
 | SYSTEM | Codex 内置 | 内置技能如 skill-creator |
 
-### HuggingFace
+#### HuggingFace
 
 | 技能 | 描述 | 来源 |
 |------|------|------|
@@ -262,9 +239,10 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | hf-llm-trainer | 包含指导、辅助脚本和成本估算器的全面训练技能 | [huggingface/skills](https://github.com/huggingface/skills) |
 | hf-paper-publisher | 在 Hugging Face Hub 上发布和管理研究论文的工具 | [huggingface/skills](https://github.com/huggingface/skills) |
 
----
+</details>
 
-## 🌐 社区技能与合集
+<details>
+<summary><strong>社区技能与合集</strong></summary>
 
 值得探索的经过验证的社区维护技能和合集：
 
@@ -281,18 +259,19 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) | 50+ 经验证的 Claude Code 和 Claude.ai 技能 |
 | [transloadit/skills](https://github.com/transloadit/skills) | 媒体处理：视频编码、图像处理、OCR |
 
----
+</details>
 
-## ⚙️ IDE/Agent 配置
+<details>
+<summary><strong>IDE/Agent 配置</strong></summary>
 
-### 快速配置（所有 IDE）
+#### 快速配置（所有 IDE）
 
 ```bash
 # 克隆合集
 git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 ```
 
-### 支持的 IDE 与配置路径
+#### 支持的 IDE 与配置路径
 
 | IDE | 默认技能路径 | 符号链接命令 |
 |-----|------------|------------|
@@ -308,7 +287,7 @@ git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 | **Amp** | `~/.config/agents/skills/` | `mkdir -p ~/.config/agents && ln -sf ~/.agents/skills ~/.config/agents/skills` |
 | **iFlow** | `~/.iflow/skills/` | `mkdir -p ~/.iflow && ln -sf ~/.agents/skills ~/.iflow/skills` |
 
-### 一键配置所有 IDE
+#### 一键配置所有 IDE
 
 ```bash
 git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
@@ -327,65 +306,67 @@ ln -sf ~/.agents/skills ~/.config/opencode/skill
 ln -sf ~/.agents/skills ~/.config/agents/skills
 ln -sf ~/.agents/skills ~/.iflow/skills
 
-echo "✅ 所有 IDE 技能配置完成！"
+echo "所有 IDE 技能配置完成！"
 ```
 
----
+</details>
 
-## 📖 官方教程与指南
+<details>
+<summary><strong>官方教程与指南</strong></summary>
 
-### Claude & Anthropic
+#### Claude & Anthropic
 
 - [在 Claude 中使用 Skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) — 官方快速入门
 - [如何创建自定义 Skills](https://support.claude.com/en/articles/12512198-creating-custom-skills) — 分步创建指南
 - [Claude Code Skills 文档](https://code.claude.com/docs/en/skills) — 官方参考
 
-### GitHub Copilot & VS Code
+#### GitHub Copilot & VS Code
 
 - [关于 Agent Skills](https://docs.github.com/copilot/concepts/agents/about-agent-skills) — GitHub 文档
 - [VS Code Agent Skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills) — VS Code 集成
 
-### OpenAI Codex
+#### OpenAI Codex
 
 - [Codex Skills 文档](https://developers.openai.com/codex/skills) — 官方参考
 
-### 模型上下文协议 (MCP)
+#### 模型上下文协议 (MCP)
 
 - [MCP 官方文档](https://modelcontextprotocol.io/) — 开放标准
 - [构建你的第一个 MCP Server](https://modelcontextprotocol.io/docs/first-server) — Python/TypeScript 指南
 - [MCP Server 示例](https://github.com/modelcontextprotocol/servers) — 官方服务器实现
 
----
+</details>
 
-## ❓ 常见问题
+<details>
+<summary><strong>常见问题</strong></summary>
 
-### 什么是 Agent Skills？
+#### 什么是 Agent Skills？
 
 Agent Skills 是教 AI 助手如何完成特定任务的指令文件。把它们想象成 AI 阅读和遵循的"操作指南"。它们按需加载，所以 AI 保持快速和专注。
 
-### 这个合集和其他技能合集有什么不同？
+#### 这个合集和其他技能合集有什么不同？
 
 大多数合集是**链接目录** — 它们列出指向外部仓库的链接。这个合集包含 **47 完整技能实现**，附带脚本、模板和参考文档。克隆一次就能获得所有可用的内容。
 
-### Agent Skills 和微调有什么区别？
+#### Agent Skills 和微调有什么区别？
 
 微调永久改变 AI 的思维方式（昂贵且难以更新）。Agent Skills 只是指令文件 — 你可以随时更新、替换或分享，无需修改 AI 本身。
 
-### Agent Skills 和 MCP 有什么区别？
+#### Agent Skills 和 MCP 有什么区别？
 
 它们互为补充：
 - **Agent Skills** = 教 AI *如何*做某事（工作流、最佳实践）
 - **MCP** = 帮助 AI *访问*事物（API、数据库、外部工具）
 
-### 哪些 AI 工具支持 Agent Skills？
+#### 哪些 AI 工具支持 Agent Skills？
 
 目前支持：**Claude**（Claude.ai 和 Claude Code）、**GitHub Copilot**、**VS Code**、**Codex**（OpenAI）、**Antigravity**（Google）、**Gemini CLI**、**Kiro**、**Cursor**、**Windsurf**、**OpenCode** 和 **Amp**。支持列表还在增长。
 
-### Agent Skills 会执行代码吗？
+#### Agent Skills 会执行代码吗？
 
 不会。Skills 是文本指令 — AI 像读食谱一样阅读并遵循。某些 Skills 包含 AI *可以*执行的辅助脚本，但 Skill 本身只是指令。
 
-### 如何创建自己的 Skill？
+#### 如何创建自己的 Skill？
 
 1. 创建包含 `SKILL.md` 的文件夹（含名称和描述）
 2. 编写清晰、分步的指令
@@ -393,44 +374,32 @@ Agent Skills 是教 AI 助手如何完成特定任务的指令文件。把它们
 4. 放入你的 IDE 技能目录
 5. 完整指南：[如何创建自定义 Skills](https://support.claude.com/en/articles/12512198-creating-custom-skills)
 
-### 可以同时在多个 IDE 中使用这些技能吗？
+#### 可以同时在多个 IDE 中使用这些技能吗？
 
 可以！使用 `install.sh` 脚本或上面的一键配置脚本，同时为所有 IDE 配置技能。Skills 只是文件 — 它们可以在任何兼容的 Agent 中使用。
 
----
+</details>
 
-## 🏷️ 技能快速参考
+<details>
+<summary><strong>参考资料</strong></summary>
 
-| 分类 | 数量 | 亮点 |
-|------|------|------|
-| 🎨 创意与设计 | 7 | algorithmic-art, frontend-design, ui-ux-pro-max |
-| 📄 文档技能 | 3 | doc-coauthoring, internal-comms, github-release-assistant |
-| 📝 Obsidian 知识管理 | 5 | obsidian-helper, obsidian-bases, project-to-obsidian |
-| 🛠️ 开发与技术 | 6 | mcp-builder, webapp-testing, skill-creator |
-| 🔍 SEO 与性能 | 2 | google-official-seo-guide, web-performance-seo |
-| 🧠 计划与工作流 | 5 | planning-with-files, chat-compactor |
-| 🐛 调试与质量 | 5 | systematic-debugging, test-driven-development |
-| 🤖 Agent 编排 | 4 | dispatching-parallel-agents, subagent-driven-development |
-| 🔧 Git 与工作流 | 2 | using-git-worktrees, finishing-a-development-branch |
-| 🔗 集成与自动化 | 5 | notebooklm, x-article-publisher, daily-news, web-access |
-| 🔺 Vercel 官方 | 3 | vercel-deploy, vercel-react-best-practices |
+- [Anthropic: 在 Claude 中使用 Skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
+- [Anthropic: 创建自定义 Skills](https://support.claude.com/en/articles/12512198-creating-custom-skills)
+- [Claude Code Skills 文档](https://code.claude.com/docs/en/skills)
+- [GitHub Copilot: 关于 Agent Skills](https://docs.github.com/copilot/concepts/agents/about-agent-skills)
+- [VS Code Agent Skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills)
+- [OpenAI Codex Skills](https://developers.openai.com/codex/skills)
+- [Google Antigravity Skills](https://antigravity.google/docs/skills)
+- [模型上下文协议文档](https://modelcontextprotocol.io/)
 
-### 技能结构
+</details>
 
-每个技能遵循一致的结构：
+## 如何保持整齐
 
-```
-skill-name/
-├── SKILL.md          # 主要指令（必需）
-├── scripts/          # 辅助脚本（可选）
-├── templates/        # 模板文件（可选）
-├── references/       # 参考文档（可选）
-└── examples/         # 使用示例（可选）
-```
+CI 会读取每个 `SKILL.md`，检查名称和描述；技能没有登记进[目录](./CATALOG.md)，检查就不会通过。
 
----
-
-## 🤝 参与贡献
+<details>
+<summary><strong>参与贡献</strong></summary>
 
 我们欢迎贡献！请查看 **[CONTRIBUTING.md](CONTRIBUTING.md)** 了解完整指南。
 
@@ -448,43 +417,10 @@ skill-name/
 - 500 行以内以获得最佳性能
 - 脚本必须经过测试
 
----
+</details>
 
-## 📜 许可证
+## 来源与许可
 
-MIT 许可证 — 详见 [LICENSE](LICENSE)。
+各技能沿用原作者的许可条款，来源见[英文说明](./README.md#sources-and-licenses)。`docx`、`pdf`、`pptx`、`xlsx` 因许可限制未收录，请从 [anthropics/skills](https://github.com/anthropics/skills) 获取。
 
----
-
-## ⭐ Star 历史
-
-<a href="https://star-history.com/#MavCui/Agent-Skills-Hunter&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
- </picture>
-</a>
-
----
-
-## 📚 参考资料
-
-- [Anthropic: 在 Claude 中使用 Skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
-- [Anthropic: 创建自定义 Skills](https://support.claude.com/en/articles/12512198-creating-custom-skills)
-- [Claude Code Skills 文档](https://code.claude.com/docs/en/skills)
-- [GitHub Copilot: 关于 Agent Skills](https://docs.github.com/copilot/concepts/agents/about-agent-skills)
-- [VS Code Agent Skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills)
-- [OpenAI Codex Skills](https://developers.openai.com/codex/skills)
-- [Google Antigravity Skills](https://antigravity.google/docs/skills)
-- [模型上下文协议文档](https://modelcontextprotocol.io/)
-
----
-
-<div align="center">
-
-**为 AI Agent 社区用心打造 ❤️**
-
-*终极生产级 Agent 技能库*
-
-</div>
+MIT: `skillctl`, `install.sh`, `CATALOG.md`. [LICENSE](LICENSE)

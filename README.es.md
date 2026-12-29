@@ -4,118 +4,74 @@
 
 # Agent Skills Hunter
 
-**47 skills para agentes en un solo repositorio, con una CLI que activa o desactiva cada una por IDE.**
+[English](./README.md) · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · **Español**
 
-[English](./README.md) | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md)
+**47 skills para agentes en un solo repositorio. Activa o desactiva cada uno, por IDE.**
 
-![Stars](https://img.shields.io/github/stars/MavCui/Agent-Skills-Hunter?style=flat-square)
+La mayoría de las listas de skills son listas de enlaces. Aquí están los skills mismos: 47 carpetas con su `SKILL.md`, scripts y referencias, y una pequeña CLI que las conecta con diez agentes de programación.
 
-> Cada skill conserva la licencia de su autor original; consulta la [versión en inglés](./README.md#-sources-and-licenses). `docx`, `pdf`, `pptx` y `xlsx` no se incluyen por restricciones de licencia. Puedes obtenerlas en [anthropics/skills](https://github.com/anthropics/skills).
+<p align="center">
+  <img src="./assets/figure-periodic-table-es.svg" alt="Tabla periódica de los 47 skills en 11 grupos: diseño 7, código 6, planes 5, calidad 5, Obsidian 5, conexión 5, agentes 4, textos 3, Vercel 3, Git 2 y SEO 2. Trece incluyen una carpeta de scripts." width="100%">
+</p>
 
----
+## Activa solo lo que necesitas
 
-## Tabla de Contenidos
-
-- [¿Qué son los Agent Skills?](#-qué-son-los-agent-skills)
-- [¿Por qué esta colección es diferente?](#-por-qué-esta-colección-es-diferente)
-- [Agentes compatibles](#-agentes-compatibles)
-- [Inicio rápido](#-inicio-rápido)
-- [Directorio de Skills](#-directorio-de-skills)
-- [Referencias oficiales de Skills](#-referencias-oficiales-de-skills)
-- [Skills y colecciones de la comunidad](#-skills-y-colecciones-de-la-comunidad)
-- [Configuración IDE/Agent](#-configuración-ideagent)
-- [Tutoriales y guías oficiales](#-tutoriales-y-guías-oficiales)
-- [FAQ](#-faq)
-- [Contribuir](#-contribuir)
-- [Licencia](#-licencia)
-- [Historial de Stars](#-historial-de-stars)
-- [Referencias](#-referencias)
-
----
-
-## 📖 ¿Qué son los Agent Skills?
-
-Los **Agent Skills** son "guías prácticas" para asistentes de IA. En lugar de que la IA necesite saber todo de antemano, los skills le permiten aprender nuevas habilidades sobre la marcha — como darle a alguien una tarjeta de receta en vez de hacerle memorizar un libro de cocina entero.
-
-Los skills son carpetas que contienen archivos de instrucciones (`SKILL.md`) que enseñan a una IA cómo realizar tareas específicas.
-
-### Cómo funcionan los Skills
-
-```
-┌─────────────┐     ┌──────────────┐     ┌─────────────┐
-│   Explorar   │ ──▶ │    Cargar    │ ──▶ │    Usar     │
-│ (ver nombres)│     │ (leer todo)  │     │ (ejecutar)  │
-└─────────────┘     └──────────────┘     └─────────────┘
-```
-
-1. **Explorar** — La IA ve una lista de skills disponibles (nombres y descripciones breves)
-2. **Cargar** — Cuando se necesita un skill, la IA lee las instrucciones completas
-3. **Usar** — La IA sigue las instrucciones y usa scripts auxiliares, plantillas o referencias
-
-Los skills son **instrucciones**, no código. La IA los lee como un humano leería una guía, y luego sigue los pasos.
-
----
-
-## 🌟 ¿Por qué esta colección es diferente?
-
-La mayoría de las listas "awesome" de skills son solo **directorios de enlaces** que apuntan a repositorios externos. Esta colección es fundamentalmente diferente:
-
-| Característica | Directorios de enlaces | **Esta colección** |
-|---------------|----------------------|-------------------|
-| Contenido | Solo enlaces externos | **47 implementaciones completas** |
-| Scripts | ❌ | ✅ 13 skills con scripts auxiliares |
-| Plantillas | ❌ | ✅ Plantillas listas para usar |
-| Referencias | ❌ | ✅ Documentación de referencia curada |
-| Usabilidad | Visitar 50+ repos | **Clonar una vez, usar todo** |
-| Calidad | Varía mucho | **Estructura validada por CI** |
-| Soporte IDE | Limitado | **10 IDEs configuración un clic** |
-| Instalador | ❌ | ✅ **Script de instalación un clic** |
-
----
-
-## 🔌 Agentes compatibles
-
-| Agente | Ruta de Skills | Documentación |
-|--------|---------------|---------------|
-| Claude Code | `~/.claude/skills/` | [code.claude.com/docs/en/skills](https://code.claude.com/docs/en/skills) |
-| Claude.ai | Subir via UI | [support.claude.com](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
-| GitHub Copilot | `.github/skills/` | [docs.github.com](https://docs.github.com/copilot/concepts/agents/about-agent-skills) |
-| VS Code | `.github/skills/` | [code.visualstudio.com](https://code.visualstudio.com/docs/copilot/customization/agent-skills) |
-| Codex (OpenAI) | `~/.codex/skills/` | [developers.openai.com](https://developers.openai.com/codex/skills) |
-| Antigravity (Google) | `~/.gemini/antigravity/skills/` | [antigravity.google](https://antigravity.google/docs/skills) |
-| Gemini CLI | `~/.gemini/skills/` | [geminicli.com](https://geminicli.com/docs/cli/skills/) |
-| Kiro | Skills de proyecto | [kiro.dev](https://kiro.dev/docs/skills/) |
-| Cursor | `~/.cursor/skills/` | Compatible con estándar de skills |
-| Windsurf | `~/.codeium/windsurf/skills/` | Compatible con estándar de skills |
-| OpenCode | `~/.config/opencode/skill/` | Compatible con estándar de skills |
-| Amp | `~/.config/agents/skills/` | Compatible con estándar de skills |
-
----
-
-## 🚀 Inicio rápido
-
-### Opción 1: Instalación un clic (Recomendado)
-
-```bash
-git clone https://github.com/MavCui/Agent-Skills-Hunter.git
-cd Agent-Skills-Hunter
-chmod +x install.sh
-./install.sh
-```
-
-### Opción 2: Configuración manual
+Un skill que no usas es una descripción más que el agente tiene que leer. `skillctl` empieza con todo conectado y te deja quitar skills en cada IDE.
 
 ```bash
 git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
-mkdir -p ~/.cursor
-ln -sf ~/.agents/skills ~/.cursor/skills
+cd ~/.agents/skills
+
+./skillctl setup cursor
+./skillctl disable cursor canvas-design
+./skillctl search testing
+./skillctl update
 ```
 
----
+Después, `status` muestra cuántos siguen activos:
 
-## 📂 Directorio de Skills
+```text
+$ ./skillctl status cursor
 
-### 🎨 Creativo y Diseño
+Skill Status by IDE
+
+  cursor          46 / 47 enabled
+```
+
+Los skills se enlazan, no se copian: un solo `update` actualiza todos los IDE y cada uno conserva su selección.
+
+Compatible con la CLI: Amp, Antigravity, Claude Code, Codex, Copilot, Cursor, Gemini CLI, iFlow, OpenCode y Windsurf.
+
+<details>
+<summary>Otras formas de instalar</summary>
+
+```bash
+# interactive
+./install.sh
+
+# by hand, one IDE
+mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
+```
+
+</details>
+
+## Empieza por tu situación
+
+| Tienes | Usa | Qué hace |
+|---|---|---|
+| Un error que no sabes explicar | [`systematic-debugging`](./quality/systematic-debugging/) | busca la causa raíz antes de tocar el código |
+| Una función grande y aún difusa | [`brainstorming`](./planning/brainstorming/) | aclara primero la intención y el diseño |
+| Trabajo que no cabe en una sesión | [`planning-with-files`](./planning/planning-with-files/) | guarda el plan, los hallazgos y el avance en archivos |
+| Un agente que dice "listo" demasiado pronto | [`verification-before-completion`](./quality/verification-before-completion/) | pide pruebas antes de la afirmación |
+| Una API que tu agente debe usar | [`mcp-builder`](./dev/mcp-builder/) | construye un servidor MCP |
+| Una interfaz que parece genérica | [`frontend-design`](./creative/frontend-design/) | elige una dirección visual clara |
+
+## Los 47 skills
+
+Abre un grupo para ver cada skill y lo que incluye.
+
+<details>
+<summary><strong>Creativo y Diseño</strong> · 7</summary>
 
 | Skill | Descripción | Incluye |
 |-------|-------------|---------|
@@ -127,7 +83,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[slack-gif-creator](./creative/slack-gif-creator/)** | Crear GIFs animados optimizados para Slack | `scripts` |
 | **[ui-ux-pro-max](./creative/ui-ux-pro-max/)** | Inteligencia UI/UX definitiva: 50+ estilos, 97 paletas, 57 combinaciones de fuentes | `scripts` `references` |
 
-### 📄 Skills de Documentos
+</details>
+
+<details>
+<summary><strong>Skills de Documentos</strong> · 3</summary>
 
 | Skill | Descripción | Incluye |
 |-------|-------------|---------|
@@ -135,7 +94,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[internal-comms](./docs/internal-comms/)** | Comunicaciones internas: reportes, newsletters, FAQ, incidentes | `templates` |
 | **[github-release-assistant](./docs/github-release-assistant/)** | Documentación de releases bilingüe (inglés + chino) | `scripts` `templates` `references` |
 
-### 📝 Gestión de Conocimiento Obsidian
+</details>
+
+<details>
+<summary><strong>Gestión de Conocimiento Obsidian</strong> · 5</summary>
 
 | Skill | Descripción | Incluye |
 |-------|-------------|---------|
@@ -145,7 +107,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[project-to-obsidian](./obsidian/project-to-obsidian/)** | Convertir proyectos de código en bases de conocimiento Obsidian | `scripts` `templates` |
 | **[json-canvas](./obsidian/json-canvas/)** | Crear archivos JSON Canvas (.canvas) | |
 
-### 🛠️ Desarrollo y Técnico
+</details>
+
+<details>
+<summary><strong>Desarrollo y Técnico</strong> · 6</summary>
 
 | Skill | Descripción | Incluye |
 |-------|-------------|---------|
@@ -156,14 +121,20 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[deploying-to-production](./dev/deploying-to-production/)** | Automatizar creación de repos GitHub y deploy en Vercel | |
 | **[internationalizing-websites](./dev/internationalizing-websites/)** | Agregar soporte multiidioma a Next.js con configuración SEO | `scripts` `templates` |
 
-### 🔍 SEO y Rendimiento
+</details>
+
+<details>
+<summary><strong>SEO y Rendimiento</strong> · 2</summary>
 
 | Skill | Descripción | Incluye |
 |-------|-------------|---------|
 | **[google-official-seo-guide](./seo/google-official-seo-guide/)** | Guía SEO oficial de Google | `references` |
 | **[web-performance-seo](./seo/web-performance-seo/)** | Corregir errores de accesibilidad PageSpeed/Lighthouse | |
 
-### 🧠 Planificación y Flujo de Trabajo
+</details>
+
+<details>
+<summary><strong>Planificación y Flujo de Trabajo</strong> · 5</summary>
 
 | Skill | Descripción | Incluye |
 |-------|-------------|---------|
@@ -173,7 +144,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[brainstorming](./planning/brainstorming/)** | Explorar intención, requisitos y diseño antes de implementar | |
 | **[chat-compactor](./planning/chat-compactor/)** | Generar resúmenes de sesión para continuidad del agente | |
 
-### 🐛 Depuración y Calidad
+</details>
+
+<details>
+<summary><strong>Depuración y Calidad</strong> · 5</summary>
 
 | Skill | Descripción | Incluye |
 |-------|-------------|---------|
@@ -183,7 +157,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[receiving-code-review](./quality/receiving-code-review/)** | Manejar feedback de code review con rigor técnico | |
 | **[requesting-code-review](./quality/requesting-code-review/)** | Solicitar revisiones de código exhaustivas | `templates` |
 
-### 🤖 Orquestación de Agentes
+</details>
+
+<details>
+<summary><strong>Orquestación de Agentes</strong> · 4</summary>
 
 | Skill | Descripción | Incluye |
 |-------|-------------|---------|
@@ -192,14 +169,20 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[using-superpowers](./agent/using-superpowers/)** | Establecer cómo encontrar y usar skills en conversaciones | |
 | **[writing-skills](./agent/writing-skills/)** | Crear, editar y verificar skills antes del despliegue | `scripts` `templates` `examples` |
 
-### 🔧 Git y Flujo de Desarrollo
+</details>
+
+<details>
+<summary><strong>Git y Flujo de Desarrollo</strong> · 2</summary>
 
 | Skill | Descripción | Incluye |
 |-------|-------------|---------|
 | **[using-git-worktrees](./git-workflow/using-git-worktrees/)** | Crear worktrees git aislados para desarrollo | |
 | **[finishing-a-development-branch](./git-workflow/finishing-a-development-branch/)** | Guía de completado: merge, PR, o limpieza | |
 
-### 🔗 Integración y Automatización
+</details>
+
+<details>
+<summary><strong>Integración y Automatización</strong> · 5</summary>
 
 | Skill | Descripción | Incluye |
 |-------|-------------|---------|
@@ -209,7 +192,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[daily-news](./integration/daily-news/)** | Generador de informes diarios en tres fases: obtener metadatos, generar resúmenes, producir informes. Fuentes personalizables | `scripts` `references` |
 | **[web-access](./integration/web-access/)** | Permitir a agentes IA navegar la web: selección inteligente de canal WebSearch→WebFetch→navegador CDP | `scripts` `references` |
 
-### 🔺 Vercel Oficial
+</details>
+
+<details>
+<summary><strong>Vercel Oficial</strong> · 3</summary>
 
 | Skill | Descripción | Incluye |
 |-------|-------------|---------|
@@ -217,11 +203,14 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[vercel-react-best-practices](./vercel/vercel-react-best-practices/)** | 45 reglas de rendimiento React/Next.js del equipo de Vercel | `rules` |
 | **[vercel-web-design-guidelines](./vercel/vercel-web-design-guidelines/)** | Revisión de UI para cumplimiento de Directrices de Interfaz Web | |
 
----
+</details>
 
-## 📚 Referencias oficiales de Skills
+## Referencia
 
-### Anthropic (Claude)
+<details>
+<summary><strong>Referencias oficiales de Skills</strong></summary>
+
+#### Anthropic (Claude)
 
 | Skill | Descripción | Fuente |
 |-------|-------------|--------|
@@ -230,7 +219,7 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | pptx | Leer, generar y ajustar presentaciones | [anthropics/skills](https://github.com/anthropics/skills) |
 | pdf | Extraer texto, tablas, metadatos de PDFs | [anthropics/skills](https://github.com/anthropics/skills) |
 
-### HuggingFace
+#### HuggingFace
 
 | Skill | Descripción | Fuente |
 |-------|-------------|--------|
@@ -239,9 +228,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | hf-llm-trainer | Skill de entrenamiento integral con estimadores de costos | [huggingface/skills](https://github.com/huggingface/skills) |
 | hf-paper-publisher | Herramientas para publicar papers en Hugging Face Hub | [huggingface/skills](https://github.com/huggingface/skills) |
 
----
+</details>
 
-## 🌐 Skills y colecciones de la comunidad
+<details>
+<summary><strong>Skills y colecciones de la comunidad</strong></summary>
 
 | Repositorio | Descripción |
 |-------------|-------------|
@@ -252,9 +242,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | [dmgrok/agent_skills_directory](https://github.com/dmgrok/agent_skills_directory) | CLI estilo npm para skills |
 | [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) | 50+ skills verificados para Claude |
 
----
+</details>
 
-## ⚙️ Configuración IDE/Agent
+<details>
+<summary><strong>Configuración IDE/Agent</strong></summary>
 
 ```bash
 git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
@@ -268,9 +259,10 @@ git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 | **Codex (OpenAI)** | `~/.codex/skills/` | `mkdir -p ~/.codex && ln -sf ~/.agents/skills ~/.codex/skills` |
 | **Windsurf** | `~/.codeium/windsurf/skills/` | `mkdir -p ~/.codeium/windsurf && ln -sf ~/.agents/skills ~/.codeium/windsurf/skills` |
 
----
+</details>
 
-## 📖 Tutoriales y guías oficiales
+<details>
+<summary><strong>Tutoriales y guías oficiales</strong></summary>
 
 - [Usar Skills en Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
 - [Crear Skills personalizados](https://support.claude.com/en/articles/12512198-creating-custom-skills)
@@ -279,59 +271,37 @@ git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 - [VS Code Agent Skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills)
 - [Documentación MCP](https://modelcontextprotocol.io/)
 
----
+</details>
 
-## ❓ FAQ
+<details>
+<summary><strong>FAQ</strong></summary>
 
-### ¿Qué son los Agent Skills?
+#### ¿Qué son los Agent Skills?
 
 Son archivos de instrucciones que enseñan a asistentes de IA cómo realizar tareas específicas. Se cargan solo cuando se necesitan, manteniendo la IA rápida y enfocada.
 
-### ¿Cómo se diferencia esta colección de otras?
+#### ¿Cómo se diferencia esta colección de otras?
 
 La mayoría son **directorios de enlaces**. Esta colección contiene **47 implementaciones completas** con scripts, plantillas y documentación de referencia.
 
-### ¿Cuál es la diferencia entre Agent Skills y fine-tuning?
+#### ¿Cuál es la diferencia entre Agent Skills y fine-tuning?
 
 El fine-tuning cambia permanentemente cómo piensa una IA (costoso y difícil de actualizar). Los Agent Skills son archivos de instrucciones que puedes actualizar, intercambiar o compartir sin modificar la IA.
 
-### ¿Cuál es la diferencia entre Agent Skills y MCP?
+#### ¿Cuál es la diferencia entre Agent Skills y MCP?
 
 Son complementarios:
 - **Agent Skills** = enseñan a la IA *cómo* hacer algo (flujos de trabajo, mejores prácticas)
 - **MCP** = ayudan a la IA a *acceder* a cosas (APIs, bases de datos, herramientas externas)
 
-### ¿Puedo usarlos en varios IDEs simultáneamente?
+#### ¿Puedo usarlos en varios IDEs simultáneamente?
 
 ¡Sí! Usa el script `install.sh` para configurar skills en todos tus IDEs a la vez.
 
----
+</details>
 
-## 🤝 Contribuir
-
-¡Las contribuciones son bienvenidas! Consulta **[CONTRIBUTING.md](CONTRIBUTING.md)** para las directrices completas.
-
----
-
-## 📜 Licencia
-
-MIT License — ver [LICENSE](LICENSE) para detalles.
-
----
-
-## ⭐ Historial de Stars
-
-<a href="https://star-history.com/#MavCui/Agent-Skills-Hunter&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
- </picture>
-</a>
-
----
-
-## 📚 Referencias
+<details>
+<summary><strong>Referencias</strong></summary>
 
 - [Anthropic: Usar Skills en Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
 - [Claude Code Skills](https://code.claude.com/docs/en/skills)
@@ -339,12 +309,21 @@ MIT License — ver [LICENSE](LICENSE) para detalles.
 - [OpenAI Codex Skills](https://developers.openai.com/codex/skills)
 - [Model Context Protocol](https://modelcontextprotocol.io/)
 
----
+</details>
 
-<div align="center">
+## Cómo se mantiene en orden
 
-**Hecho con ❤️ para la comunidad de AI Agents**
+La CI lee cada `SKILL.md`, comprueba su nombre y descripción, y falla si un skill no aparece en el [catálogo](./CATALOG.md).
 
-*La biblioteca definitiva de Agent Skills lista para producción*
+<details>
+<summary><strong>Contribuir</strong></summary>
 
-</div>
+¡Las contribuciones son bienvenidas! Consulta **[CONTRIBUTING.md](CONTRIBUTING.md)** para las directrices completas.
+
+</details>
+
+## Fuentes y licencias
+
+Cada skill conserva la licencia de su autor original; consulta la [versión en inglés](./README.md#sources-and-licenses). `docx`, `pdf`, `pptx` y `xlsx` no se incluyen por restricciones de licencia. Puedes obtenerlas en [anthropics/skills](https://github.com/anthropics/skills).
+
+MIT: `skillctl`, `install.sh`, `CATALOG.md`. [LICENSE](LICENSE)

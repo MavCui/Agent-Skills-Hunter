@@ -4,127 +4,74 @@
 
 # Agent Skills Hunter
 
-**47 個の Agent スキルを 1 つのリポジトリに収録。IDE ごとにコマンドで有効・無効を切り替えられます。**
+[English](./README.md) · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md) · **日本語** · [한국어](./README.ko.md) · [Español](./README.es.md)
 
-[English](./README.md) | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [한국어](./README.ko.md) | [Español](./README.es.md)
+**47 個のエージェントスキルを 1 つのリポジトリに。IDE ごとに個別にオン・オフ。**
 
-![Stars](https://img.shields.io/github/stars/MavCui/Agent-Skills-Hunter?style=flat-square)
+スキル集の多くはリンク集です。ここにはスキルそのものがあります。`SKILL.md`、スクリプト、参考資料を備えた 47 のフォルダーと、それらを 10 種類のコーディングエージェントにつなぐ小さな CLI です。
 
-> 各スキルには原作者のライセンスが適用されます。詳細は[英語版](./README.md#-sources-and-licenses)をご覧ください。`docx`、`pdf`、`pptx`、`xlsx` はライセンス上の制限により収録していません。[anthropics/skills](https://github.com/anthropics/skills) から入手してください。
+<p align="center">
+  <img src="./assets/figure-periodic-table-ja.svg" alt="スキル周期表。47 スキルを 11 グループに分類：デザイン 7、開発 6、計画 5、品質 5、Obsidian 5、連携 5、エージェント 4、文書 3、Vercel 3、Git 2、SEO 2。13 個に scripts フォルダーがあります。" width="100%">
+</p>
 
----
+## 必要なものだけ有効にする
 
-## 目次
-
-- [Agent Skills とは？](#-agent-skills-とは)
-- [このコレクションが違う理由](#-このコレクションが違う理由)
-- [互換性のある AI エージェント](#-互換性のある-ai-エージェント)
-- [クイックスタート](#-クイックスタート)
-- [スキルディレクトリ](#-スキルディレクトリ)
-- [公式スキルリファレンス](#-公式スキルリファレンス)
-- [コミュニティスキル＆コレクション](#-コミュニティスキルコレクション)
-- [IDE/Agent 設定](#-ideagent-設定)
-- [公式チュートリアル＆ガイド](#-公式チュートリアルガイド)
-- [FAQ](#-faq)
-- [コントリビュート](#-コントリビュート)
-- [ライセンス](#-ライセンス)
-- [Star 履歴](#-star-履歴)
-- [参考資料](#-参考資料)
-
----
-
-## 📖 Agent Skills とは？
-
-**Agent Skills** はAIアシスタントのための「ハウツーガイド」です。AIが事前にすべてを知っている必要はなく、スキルによってオンデマンドで新しい能力を学べます — 料理本を丸暗記させるのではなく、レシピカードを渡すようなものです。
-
-スキルは、AIに特定のタスクの実行方法を教える命令ファイル（`SKILL.md`）を含むフォルダです。AIに何かを頼むと、適切なスキルを見つけ、指示を読み、作業を開始します。
-
-### スキルの仕組み
-
-```
-┌─────────────┐     ┌──────────────┐     ┌─────────────┐
-│   ブラウズ    │ ──▶ │    ロード     │ ──▶ │    使用      │
-│ (名前を確認)  │     │ (全文読込)    │     │ (タスク実行)  │
-└─────────────┘     └──────────────┘     └─────────────┘
-```
-
-1. **ブラウズ** — AIが利用可能なスキルのリスト（名前と短い説明）を確認
-2. **ロード** — スキルが必要な時、AIが完全な指示を読み込む
-3. **使用** — AIが指示に従い、ヘルパースクリプト、テンプレート、リファレンスを活用
-
-スキルは**命令**であり、コードではありません。AIは人間がガイドを読むように読み、手順に従います。
-
----
-
-## 🌟 このコレクションが違う理由
-
-多くの「awesome」スキルリストは、外部リポジトリへの**リンクディレクトリ**にすぎません。このコレクションは根本的に異なります：
-
-| 特徴 | リンクディレクトリ | **このコレクション** |
-|------|-----------------|-------------------|
-| コンテンツ | 外部リンクのみ | **47 完全なスキル実装** |
-| スクリプト | ❌ | ✅ 13 スキルにヘルパースクリプト |
-| テンプレート | ❌ | ✅ すぐに使えるテンプレート |
-| リファレンス | ❌ | ✅ 厳選されたリファレンスドキュメント |
-| 使いやすさ | 50+ のリポジトリを訪問 | **一度クローンですべて利用可能** |
-| 品質 | ばらつきあり | **CI で構造を検証** |
-| IDE対応 | 限定的 | **10 IDE ワンクリック設定** |
-| インストーラー | ❌ | ✅ **ワンクリックインストールスクリプト** |
-
-### 含まれるもの
-
-- ✅ **47 本番対応スキル** — 完全な実装、リンクだけではない
-- ✅ **スクリプト＆テンプレート** — ヘルパースクリプト、ドキュメントテンプレート、コードジェネレーター
-- ✅ **10 IDE 対応** — Cursor、Claude Code、Copilot、VS Code など
-- ✅ **ワンクリックインストーラー** — `install.sh` がIDEを自動検出してスキルをインストール
-- ✅ **6言語対応** — English、简体中文、繁體中文、日本語、한국어、Español
-- ✅ **整理済み** — 11カテゴリ、一貫した構造、品質チェック済み
-
----
-
-## 🔌 互換性のある AI エージェント
-
-| Agent | スキルパス | ドキュメント |
-|-------|----------|------------|
-| Claude Code | `~/.claude/skills/` | [code.claude.com/docs/en/skills](https://code.claude.com/docs/en/skills) |
-| Claude.ai | UIからアップロード | [support.claude.com](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
-| GitHub Copilot | `.github/skills/` | [docs.github.com](https://docs.github.com/copilot/concepts/agents/about-agent-skills) |
-| VS Code | `.github/skills/` | [code.visualstudio.com](https://code.visualstudio.com/docs/copilot/customization/agent-skills) |
-| Codex (OpenAI) | `~/.codex/skills/` | [developers.openai.com](https://developers.openai.com/codex/skills) |
-| Antigravity (Google) | `~/.gemini/antigravity/skills/` | [antigravity.google](https://antigravity.google/docs/skills) |
-| Gemini CLI | `~/.gemini/skills/` | [geminicli.com](https://geminicli.com/docs/cli/skills/) |
-| Kiro | プロジェクトスキル | [kiro.dev](https://kiro.dev/docs/skills/) |
-| Cursor | `~/.cursor/skills/` | スキル標準対応 |
-| Windsurf | `~/.codeium/windsurf/skills/` | スキル標準対応 |
-| OpenCode | `~/.config/opencode/skill/` | スキル標準対応 |
-| Amp | `~/.config/agents/skills/` | スキル標準対応 |
-
----
-
-## 🚀 クイックスタート
-
-### 方法1：ワンクリックインストール（推奨）
-
-```bash
-git clone https://github.com/MavCui/Agent-Skills-Hunter.git
-cd Agent-Skills-Hunter
-chmod +x install.sh
-./install.sh
-```
-
-### 方法2：手動セットアップ
+使わないスキルの説明も、エージェントは読むことになります。`skillctl` はまず全スキルをつなぎ、そこから IDE ごとに外していけます。
 
 ```bash
 git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
-mkdir -p ~/.cursor
-ln -sf ~/.agents/skills ~/.cursor/skills
+cd ~/.agents/skills
+
+./skillctl setup cursor
+./skillctl disable cursor canvas-design
+./skillctl search testing
+./skillctl update
 ```
 
----
+その後、`status` で有効な数を確認できます。
 
-## 📂 スキルディレクトリ
+```text
+$ ./skillctl status cursor
 
-### 🎨 クリエイティブ＆デザイン
+Skill Status by IDE
+
+  cursor          46 / 47 enabled
+```
+
+スキルはコピーではなくリンクなので、`update` を 1 回実行すればすべての IDE に反映され、それぞれの選択は保たれます。
+
+CLI の対応先：Amp、Antigravity、Claude Code、Codex、Copilot、Cursor、Gemini CLI、iFlow、OpenCode、Windsurf。
+
+<details>
+<summary>その他のインストール方法</summary>
+
+```bash
+# interactive
+./install.sh
+
+# by hand, one IDE
+mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
+```
+
+</details>
+
+## 状況から選ぶ
+
+| 状況 | 使うスキル | 内容 |
+|---|---|---|
+| 原因のわからないバグ | [`systematic-debugging`](./quality/systematic-debugging/) | コードを触る前に根本原因を探す |
+| まだ曖昧な大きな機能 | [`brainstorming`](./planning/brainstorming/) | 意図と設計を先に固める |
+| 1 回のセッションで終わらない作業 | [`planning-with-files`](./planning/planning-with-files/) | 計画、発見、進捗をファイルに残す |
+| 「完了」と言うのが早すぎる | [`verification-before-completion`](./quality/verification-before-completion/) | 主張の前に証拠を求める |
+| エージェントに使わせたい API | [`mcp-builder`](./dev/mcp-builder/) | MCP サーバーを作る |
+| どこかで見たような画面 | [`frontend-design`](./creative/frontend-design/) | 明確なビジュアルの方向を決める |
+
+## 47 スキル一覧
+
+グループを開くと、各スキルと付属ファイルを確認できます。
+
+<details>
+<summary><strong>クリエイティブ＆デザイン</strong> · 7</summary>
 
 | スキル | 説明 | 含む |
 |--------|------|------|
@@ -136,7 +83,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[slack-gif-creator](./creative/slack-gif-creator/)** | Slack向けに最適化されたアニメーションGIF作成 | `scripts` |
 | **[ui-ux-pro-max](./creative/ui-ux-pro-max/)** | 究極のUI/UXデザインインテリジェンス：50+スタイル、97配色、57フォントペアリング | `scripts` `references` |
 
-### 📄 ドキュメントスキル
+</details>
+
+<details>
+<summary><strong>ドキュメントスキル</strong> · 3</summary>
 
 | スキル | 説明 | 含む |
 |--------|------|------|
@@ -144,7 +94,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[internal-comms](./docs/internal-comms/)** | 社内コミュニケーション：ステータスレポート、ニュースレター、FAQ、インシデントレポート | `templates` |
 | **[github-release-assistant](./docs/github-release-assistant/)** | バイリンガルGitHubリリースドキュメント生成（英語+中国語） | `scripts` `templates` `references` |
 
-### 📝 Obsidian ナレッジマネジメント
+</details>
+
+<details>
+<summary><strong>Obsidian ナレッジマネジメント</strong> · 5</summary>
 
 | スキル | 説明 | 含む |
 |--------|------|------|
@@ -154,7 +107,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[project-to-obsidian](./obsidian/project-to-obsidian/)** | コードプロジェクトをObsidianナレッジベースに変換 | `scripts` `templates` |
 | **[json-canvas](./obsidian/json-canvas/)** | JSON Canvasファイル（.canvas）の作成 | |
 
-### 🛠️ 開発＆テクニカル
+</details>
+
+<details>
+<summary><strong>開発＆テクニカル</strong> · 6</summary>
 
 | スキル | 説明 | 含む |
 |--------|------|------|
@@ -165,14 +121,20 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[deploying-to-production](./dev/deploying-to-production/)** | GitHubリポジトリ作成とVercelデプロイの自動化 | |
 | **[internationalizing-websites](./dev/internationalizing-websites/)** | Next.jsへの多言語サポートとSEO設定の追加 | `scripts` `templates` |
 
-### 🔍 SEO＆パフォーマンス
+</details>
+
+<details>
+<summary><strong>SEO＆パフォーマンス</strong> · 2</summary>
 
 | スキル | 説明 | 含む |
 |--------|------|------|
 | **[google-official-seo-guide](./seo/google-official-seo-guide/)** | Google公式SEOガイド：検索最適化、クロール、インデックスのベストプラクティス | `references` |
 | **[web-performance-seo](./seo/web-performance-seo/)** | PageSpeed/Lighthouseアクセシビリティエラーの修正 | |
 
-### 🧠 プランニング＆ワークフロー
+</details>
+
+<details>
+<summary><strong>プランニング＆ワークフロー</strong> · 5</summary>
 
 | スキル | 説明 | 含む |
 |--------|------|------|
@@ -182,7 +144,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[brainstorming](./planning/brainstorming/)** | 実装前のユーザー意図・要件・設計の探索 | |
 | **[chat-compactor](./planning/chat-compactor/)** | AIエージェントのセッション間継続性のためのサマリー生成 | |
 
-### 🐛 デバッグ＆品質
+</details>
+
+<details>
+<summary><strong>デバッグ＆品質</strong> · 5</summary>
 
 | スキル | 説明 | 含む |
 |--------|------|------|
@@ -192,7 +157,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[receiving-code-review](./quality/receiving-code-review/)** | コードレビューフィードバックの技術的厳密な処理 | |
 | **[requesting-code-review](./quality/requesting-code-review/)** | 完了した作業の包括的コードレビュー依頼 | `templates` |
 
-### 🤖 Agent オーケストレーション
+</details>
+
+<details>
+<summary><strong>Agent オーケストレーション</strong> · 4</summary>
 
 | スキル | 説明 | 含む |
 |--------|------|------|
@@ -201,14 +169,20 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[using-superpowers](./agent/using-superpowers/)** | 会話中のスキル検索・使用方法の確立 | |
 | **[writing-skills](./agent/writing-skills/)** | デプロイ前のスキル作成・編集・検証 | `scripts` `templates` `examples` |
 
-### 🔧 Git＆開発ワークフロー
+</details>
+
+<details>
+<summary><strong>Git＆開発ワークフロー</strong> · 2</summary>
 
 | スキル | 説明 | 含む |
 |--------|------|------|
 | **[using-git-worktrees](./git-workflow/using-git-worktrees/)** | 機能開発用の分離されたgit worktree作成 | |
 | **[finishing-a-development-branch](./git-workflow/finishing-a-development-branch/)** | 完了ガイド：マージ、PR、クリーンアップオプション | |
 
-### 🔗 インテグレーション＆自動化
+</details>
+
+<details>
+<summary><strong>インテグレーション＆自動化</strong> · 5</summary>
 
 | スキル | 説明 | 含む |
 |--------|------|------|
@@ -218,7 +192,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[daily-news](./integration/daily-news/)** | 3段階の日刊ニュースレポート生成：メタデータ取得→要約生成→レポート出力。カスタムソース対応 | `scripts` `references` |
 | **[web-access](./integration/web-access/)** | AIエージェントに真のWeb閲覧能力を：WebSearch→WebFetch→ブラウザCDPモードのスマートチャネル選択 | `scripts` `references` |
 
-### 🔺 Vercel 公式
+</details>
+
+<details>
+<summary><strong>Vercel 公式</strong> · 3</summary>
 
 | スキル | 説明 | 含む |
 |--------|------|------|
@@ -226,11 +203,14 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[vercel-react-best-practices](./vercel/vercel-react-best-practices/)** | Vercelエンジニアリングチームによる45のReact/Next.jsパフォーマンスルール | `rules` |
 | **[vercel-web-design-guidelines](./vercel/vercel-web-design-guidelines/)** | Webインターフェースガイドライン準拠のUIコードレビュー | |
 
----
+</details>
 
-## 📚 公式スキルリファレンス
+## リファレンス
 
-### Anthropic (Claude)
+<details>
+<summary><strong>公式スキルリファレンス</strong></summary>
+
+#### Anthropic (Claude)
 
 | スキル | 説明 | ソース |
 |--------|------|--------|
@@ -239,7 +219,7 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | pptx | スライドの読取・生成・調整 | [anthropics/skills](https://github.com/anthropics/skills) |
 | pdf | PDFからテキスト、テーブル、メタデータを抽出 | [anthropics/skills](https://github.com/anthropics/skills) |
 
-### OpenAI (Codex)
+#### OpenAI (Codex)
 
 | スキルスコープ | パス | 推奨用途 |
 |--------------|------|---------|
@@ -248,7 +228,7 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | ADMIN | `/etc/codex/skills` | SDKスクリプト、自動化スキル |
 | SYSTEM | Codex内蔵 | skill-creator等の組み込みスキル |
 
-### HuggingFace
+#### HuggingFace
 
 | スキル | 説明 | ソース |
 |--------|------|--------|
@@ -257,9 +237,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | hf-llm-trainer | ガイダンス、ヘルパースクリプト、コスト見積もり付きの包括的トレーニングスキル | [huggingface/skills](https://github.com/huggingface/skills) |
 | hf-paper-publisher | Hugging Face Hubでの研究論文の公開・管理ツール | [huggingface/skills](https://github.com/huggingface/skills) |
 
----
+</details>
 
-## 🌐 コミュニティスキル＆コレクション
+<details>
+<summary><strong>コミュニティスキル＆コレクション</strong></summary>
 
 | リポジトリ | 説明 |
 |-----------|------|
@@ -272,17 +253,18 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | [dmgrok/agent_skills_directory](https://github.com/dmgrok/agent_skills_directory) | npm風スキルCLI |
 | [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) | 50+検証済みClaudeスキル |
 
----
+</details>
 
-## ⚙️ IDE/Agent 設定
+<details>
+<summary><strong>IDE/Agent 設定</strong></summary>
 
-### クイックセットアップ
+#### クイックセットアップ
 
 ```bash
 git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 ```
 
-### 対応IDE＆設定パス
+#### 対応IDE＆設定パス
 
 | IDE | デフォルトスキルパス | シンボリックリンクコマンド |
 |-----|-------------------|----------------------|
@@ -297,87 +279,66 @@ git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 | **Amp** | `~/.config/agents/skills/` | `mkdir -p ~/.config/agents && ln -sf ~/.agents/skills ~/.config/agents/skills` |
 | **iFlow** | `~/.iflow/skills/` | `mkdir -p ~/.iflow && ln -sf ~/.agents/skills ~/.iflow/skills` |
 
----
+</details>
 
-## 📖 公式チュートリアル＆ガイド
+<details>
+<summary><strong>公式チュートリアル＆ガイド</strong></summary>
 
-### Claude & Anthropic
+#### Claude & Anthropic
 
 - [ClaudeでSkillsを使う](https://support.claude.com/en/articles/12512180-using-skills-in-claude) — 公式クイックスタート
 - [カスタムSkillsの作成方法](https://support.claude.com/en/articles/12512198-creating-custom-skills) — ステップバイステップガイド
 - [Claude Code Skills ドキュメント](https://code.claude.com/docs/en/skills) — 公式リファレンス
 
-### GitHub Copilot & VS Code
+#### GitHub Copilot & VS Code
 
 - [Agent Skillsについて](https://docs.github.com/copilot/concepts/agents/about-agent-skills) — GitHubドキュメント
 - [VS Code Agent Skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills) — VS Code統合
 
-### OpenAI Codex
+#### OpenAI Codex
 
 - [Codex Skills ドキュメント](https://developers.openai.com/codex/skills) — 公式リファレンス
 
-### Model Context Protocol (MCP)
+#### Model Context Protocol (MCP)
 
 - [MCP公式ドキュメント](https://modelcontextprotocol.io/) — オープンスタンダード
 - [最初のMCP Serverを構築](https://modelcontextprotocol.io/docs/first-server) — Python/TypeScriptガイド
 
----
+</details>
 
-## ❓ FAQ
+<details>
+<summary><strong>FAQ</strong></summary>
 
-### Agent Skills とは何ですか？
+#### Agent Skills とは何ですか？
 
 Agent SkillsはAIアシスタントに特定のタスクの実行方法を教える命令ファイルです。必要な時だけ読み込まれるため、AIは高速で集中力を保てます。
 
-### このコレクションは他のスキルコレクションとどう違いますか？
+#### このコレクションは他のスキルコレクションとどう違いますか？
 
 ほとんどのコレクションは外部リポジトリへのリンクを列挙する**リンクディレクトリ**です。このコレクションはスクリプト、テンプレート、リファレンスドキュメントを含む**51の完全なスキル実装**を収録しています。
 
-### Agent Skills とファインチューニングの違いは？
+#### Agent Skills とファインチューニングの違いは？
 
 ファインチューニングはAIの思考を恒久的に変更します（高価で更新困難）。Agent Skillsは単なる命令ファイルで、AI自体を変更することなくいつでも更新・交換・共有できます。
 
-### Agent Skills と MCP の違いは？
+#### Agent Skills と MCP の違いは？
 
 相互補完的です：
 - **Agent Skills** = AIに*やり方*を教える（ワークフロー、ベストプラクティス）
 - **MCP** = AIが*アクセス*するのを助ける（API、データベース、外部ツール）
 
-### どのAIツールがAgent Skillsをサポートしていますか？
+#### どのAIツールがAgent Skillsをサポートしていますか？
 
 現在対応：**Claude**、**GitHub Copilot**、**VS Code**、**Codex**、**Antigravity**、**Gemini CLI**、**Kiro**、**Cursor**、**Windsurf**、**OpenCode**、**Amp**。
 
-### 複数のIDEで同時に使えますか？
+#### 複数のIDEで同時に使えますか？
 
 はい！`install.sh` スクリプトを使用すると、すべてのIDEに同時にスキルを設定できます。
 
----
+</details>
 
-## 🤝 コントリビュート
-
-コントリビュートを歓迎します！完全なガイドラインは **[CONTRIBUTING.md](CONTRIBUTING.md)** をご覧ください。
-
----
-
-## 📜 ライセンス
-
-MIT License — 詳細は [LICENSE](LICENSE) をご覧ください。
-
----
-
-## ⭐ Star 履歴
-
-<a href="https://star-history.com/#MavCui/Agent-Skills-Hunter&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
- </picture>
-</a>
-
----
-
-## 📚 参考資料
+<details>
+<summary><strong>参考資料</strong></summary>
 
 - [Anthropic: ClaudeでSkillsを使う](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
 - [Anthropic: カスタムSkillsの作成](https://support.claude.com/en/articles/12512198-creating-custom-skills)
@@ -386,12 +347,21 @@ MIT License — 詳細は [LICENSE](LICENSE) をご覧ください。
 - [OpenAI Codex Skills](https://developers.openai.com/codex/skills)
 - [Model Context Protocol ドキュメント](https://modelcontextprotocol.io/)
 
----
+</details>
 
-<div align="center">
+## 品質を保つ仕組み
 
-**AI Agentコミュニティのために ❤️ を込めて作成**
+CI がすべての `SKILL.md` の名前と説明を確認し、[カタログ](./CATALOG.md)に載っていないスキルがあれば失敗します。
 
-*究極の本番対応 Agent スキルライブラリ*
+<details>
+<summary><strong>コントリビュート</strong></summary>
 
-</div>
+コントリビュートを歓迎します！完全なガイドラインは **[CONTRIBUTING.md](CONTRIBUTING.md)** をご覧ください。
+
+</details>
+
+## 出典とライセンス
+
+各スキルには原作者のライセンスが適用されます。詳細は[英語版](./README.md#sources-and-licenses)をご覧ください。`docx`、`pdf`、`pptx`、`xlsx` はライセンス上の制限により収録していません。[anthropics/skills](https://github.com/anthropics/skills) から入手してください。
+
+MIT: `skillctl`, `install.sh`, `CATALOG.md`. [LICENSE](LICENSE)

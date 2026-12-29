@@ -4,118 +4,74 @@
 
 # Agent Skills Hunter
 
-**47개의 Agent 스킬을 한 저장소에 모았습니다. IDE별로 명령 하나로 켜고 끌 수 있습니다.**
+[English](./README.md) · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md) · [日本語](./README.ja.md) · **한국어** · [Español](./README.es.md)
 
-[English](./README.md) | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [Español](./README.es.md)
+**에이전트 스킬 47개를 한 저장소에. IDE마다 하나씩 켜고 끕니다.**
 
-![Stars](https://img.shields.io/github/stars/MavCui/Agent-Skills-Hunter?style=flat-square)
+대부분의 스킬 모음은 링크 목록입니다. 이곳에는 스킬 자체가 있습니다. `SKILL.md`, 스크립트, 참고 자료를 갖춘 폴더 47개와, 이를 코딩 에이전트 10종에 연결하는 작은 CLI입니다.
 
-> 각 스킬에는 원저자의 라이선스가 적용됩니다. 자세한 내용은 [영어 문서](./README.md#-sources-and-licenses)를 참고하세요. `docx`, `pdf`, `pptx`, `xlsx`는 라이선스 제한으로 포함하지 않았으며 [anthropics/skills](https://github.com/anthropics/skills)에서 받을 수 있습니다.
+<p align="center">
+  <img src="./assets/figure-periodic-table-ko.svg" alt="스킬 주기율표. 스킬 47개를 11개 그룹으로 분류: 디자인 7, 개발 6, 계획 5, 품질 5, Obsidian 5, 연동 5, 에이전트 4, 문서 3, Vercel 3, Git 2, SEO 2. 13개에 scripts 폴더가 있습니다." width="100%">
+</p>
 
----
+## 필요한 것만 켜기
 
-## 목차
-
-- [Agent Skills란?](#-agent-skills란)
-- [이 컬렉션이 다른 이유](#-이-컬렉션이-다른-이유)
-- [호환 가능한 AI 에이전트](#-호환-가능한-ai-에이전트)
-- [빠른 시작](#-빠른-시작)
-- [스킬 디렉토리](#-스킬-디렉토리)
-- [공식 스킬 레퍼런스](#-공식-스킬-레퍼런스)
-- [커뮤니티 스킬 & 컬렉션](#-커뮤니티-스킬--컬렉션)
-- [IDE/Agent 설정](#-ideagent-설정)
-- [공식 튜토리얼 & 가이드](#-공식-튜토리얼--가이드)
-- [FAQ](#-faq)
-- [기여하기](#-기여하기)
-- [라이선스](#-라이선스)
-- [Star 기록](#-star-기록)
-- [참고 자료](#-참고-자료)
-
----
-
-## 📖 Agent Skills란?
-
-**Agent Skills**는 AI 어시스턴트를 위한 "사용 가이드"입니다. AI가 모든 것을 미리 알 필요 없이, 스킬을 통해 필요할 때 새로운 능력을 배울 수 있습니다 — 요리책을 외우게 하는 대신 레시피 카드를 건네주는 것과 같습니다.
-
-스킬은 AI에게 특정 작업 수행 방법을 가르치는 지시 파일(`SKILL.md`)이 포함된 폴더입니다.
-
-### 스킬 작동 방식
-
-```
-┌─────────────┐     ┌──────────────┐     ┌─────────────┐
-│   탐색       │ ──▶ │    로드      │ ──▶ │    사용      │
-│ (이름 확인)   │     │ (전체 읽기)   │     │ (작업 수행)   │
-└─────────────┘     └──────────────┘     └─────────────┘
-```
-
-1. **탐색** — AI가 사용 가능한 스킬 목록(이름과 간단한 설명)을 확인
-2. **로드** — 스킬이 필요할 때 AI가 전체 지시를 읽음
-3. **사용** — AI가 지시를 따르고 헬퍼 스크립트, 템플릿, 레퍼런스를 활용
-
-스킬은 **지시**이며 코드가 아닙니다. AI는 가이드를 읽듯이 읽고 단계를 따릅니다.
-
----
-
-## 🌟 이 컬렉션이 다른 이유
-
-대부분의 "awesome" 스킬 목록은 외부 저장소를 가리키는 **링크 디렉토리**에 불과합니다. 이 컬렉션은 근본적으로 다릅니다:
-
-| 기능 | 링크 디렉토리 | **이 컬렉션** |
-|------|-------------|-------------|
-| 콘텐츠 | 외부 링크만 | **47 완전한 스킬 구현** |
-| 스크립트 | ❌ | ✅ 13 스킬에 헬퍼 스크립트 |
-| 템플릿 | ❌ | ✅ 바로 사용 가능한 템플릿 |
-| 레퍼런스 | ❌ | ✅ 엄선된 참고 문서 |
-| 사용성 | 50+ 저장소 방문 필요 | **한 번 클론으로 모두 사용 가능** |
-| 품질 | 편차가 큼 | **CI로 구조 검증** |
-| IDE 지원 | 제한적 | **10 IDE 원클릭 설정** |
-| 설치 프로그램 | ❌ | ✅ **원클릭 설치 스크립트** |
-
----
-
-## 🔌 호환 가능한 AI 에이전트
-
-| Agent | 스킬 경로 | 문서 |
-|-------|----------|------|
-| Claude Code | `~/.claude/skills/` | [code.claude.com/docs/en/skills](https://code.claude.com/docs/en/skills) |
-| Claude.ai | UI를 통해 업로드 | [support.claude.com](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
-| GitHub Copilot | `.github/skills/` | [docs.github.com](https://docs.github.com/copilot/concepts/agents/about-agent-skills) |
-| VS Code | `.github/skills/` | [code.visualstudio.com](https://code.visualstudio.com/docs/copilot/customization/agent-skills) |
-| Codex (OpenAI) | `~/.codex/skills/` | [developers.openai.com](https://developers.openai.com/codex/skills) |
-| Antigravity (Google) | `~/.gemini/antigravity/skills/` | [antigravity.google](https://antigravity.google/docs/skills) |
-| Gemini CLI | `~/.gemini/skills/` | [geminicli.com](https://geminicli.com/docs/cli/skills/) |
-| Kiro | 프로젝트 스킬 | [kiro.dev](https://kiro.dev/docs/skills/) |
-| Cursor | `~/.cursor/skills/` | 스킬 표준 호환 |
-| Windsurf | `~/.codeium/windsurf/skills/` | 스킬 표준 호환 |
-| OpenCode | `~/.config/opencode/skill/` | 스킬 표준 호환 |
-| Amp | `~/.config/agents/skills/` | 스킬 표준 호환 |
-
----
-
-## 🚀 빠른 시작
-
-### 방법 1: 원클릭 설치 (권장)
-
-```bash
-git clone https://github.com/MavCui/Agent-Skills-Hunter.git
-cd Agent-Skills-Hunter
-chmod +x install.sh
-./install.sh
-```
-
-### 방법 2: 수동 설정
+쓰지 않는 스킬의 설명도 에이전트는 읽어야 합니다. `skillctl`은 먼저 모든 스킬을 연결하고, IDE별로 하나씩 끌 수 있게 합니다.
 
 ```bash
 git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
-mkdir -p ~/.cursor
-ln -sf ~/.agents/skills ~/.cursor/skills
+cd ~/.agents/skills
+
+./skillctl setup cursor
+./skillctl disable cursor canvas-design
+./skillctl search testing
+./skillctl update
 ```
 
----
+그다음 `status`로 켜진 개수를 확인합니다.
 
-## 📂 스킬 디렉토리
+```text
+$ ./skillctl status cursor
 
-### 🎨 크리에이티브 & 디자인
+Skill Status by IDE
+
+  cursor          46 / 47 enabled
+```
+
+스킬은 복사가 아니라 링크로 연결되므로 `update` 한 번이면 모든 IDE에 반영되고, 각각의 선택은 그대로 유지됩니다.
+
+CLI 지원 대상: Amp, Antigravity, Claude Code, Codex, Copilot, Cursor, Gemini CLI, iFlow, OpenCode, Windsurf.
+
+<details>
+<summary>다른 설치 방법</summary>
+
+```bash
+# interactive
+./install.sh
+
+# by hand, one IDE
+mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
+```
+
+</details>
+
+## 상황에서 고르기
+
+| 상황 | 사용할 스킬 | 하는 일 |
+|---|---|---|
+| 원인을 알 수 없는 버그 | [`systematic-debugging`](./quality/systematic-debugging/) | 코드를 고치기 전에 근본 원인을 찾습니다 |
+| 아직 모호한 큰 기능 | [`brainstorming`](./planning/brainstorming/) | 의도와 설계를 먼저 정합니다 |
+| 한 세션에 끝나지 않는 작업 | [`planning-with-files`](./planning/planning-with-files/) | 계획, 발견, 진행 상황을 파일에 남깁니다 |
+| 너무 일찍 "완료"라고 하는 에이전트 | [`verification-before-completion`](./quality/verification-before-completion/) | 주장보다 증거를 먼저 요구합니다 |
+| 에이전트가 써야 할 API | [`mcp-builder`](./dev/mcp-builder/) | MCP 서버를 만듭니다 |
+| 어디서 본 듯한 화면 | [`frontend-design`](./creative/frontend-design/) | 뚜렷한 시각적 방향을 정합니다 |
+
+## 스킬 47개 전체
+
+그룹을 열면 각 스킬과 함께 제공되는 파일을 볼 수 있습니다.
+
+<details>
+<summary><strong>크리에이티브 & 디자인</strong> · 7</summary>
 
 | 스킬 | 설명 | 포함 |
 |------|------|------|
@@ -127,7 +83,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[slack-gif-creator](./creative/slack-gif-creator/)** | Slack에 최적화된 애니메이션 GIF 제작 | `scripts` |
 | **[ui-ux-pro-max](./creative/ui-ux-pro-max/)** | 궁극의 UI/UX 디자인 인텔리전스: 50+ 스타일, 97 색상 팔레트, 57 폰트 페어링 | `scripts` `references` |
 
-### 📄 문서 스킬
+</details>
+
+<details>
+<summary><strong>문서 스킬</strong> · 3</summary>
 
 | 스킬 | 설명 | 포함 |
 |------|------|------|
@@ -135,7 +94,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[internal-comms](./docs/internal-comms/)** | 내부 커뮤니케이션 작성: 상태 보고서, 뉴스레터, FAQ, 인시던트 보고서 | `templates` |
 | **[github-release-assistant](./docs/github-release-assistant/)** | 이중 언어 GitHub 릴리스 문서 생성 (영어 + 중국어) | `scripts` `templates` `references` |
 
-### 📝 Obsidian 지식 관리
+</details>
+
+<details>
+<summary><strong>Obsidian 지식 관리</strong> · 5</summary>
 
 | 스킬 | 설명 | 포함 |
 |------|------|------|
@@ -145,7 +107,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[project-to-obsidian](./obsidian/project-to-obsidian/)** | 코드 프로젝트를 Obsidian 지식 베이스로 변환 | `scripts` `templates` |
 | **[json-canvas](./obsidian/json-canvas/)** | JSON Canvas 파일(.canvas) 생성: 노드, 엣지, 그룹, 플로차트, 마인드맵 | |
 
-### 🛠️ 개발 & 기술
+</details>
+
+<details>
+<summary><strong>개발 & 기술</strong> · 6</summary>
 
 | 스킬 | 설명 | 포함 |
 |------|------|------|
@@ -156,14 +121,20 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[deploying-to-production](./dev/deploying-to-production/)** | GitHub 저장소 생성 및 Vercel 배포 자동화 | |
 | **[internationalizing-websites](./dev/internationalizing-websites/)** | Next.js에 다국어 지원 및 SEO 설정 추가 | `scripts` `templates` |
 
-### 🔍 SEO & 성능
+</details>
+
+<details>
+<summary><strong>SEO & 성능</strong> · 2</summary>
 
 | 스킬 | 설명 | 포함 |
 |------|------|------|
 | **[google-official-seo-guide](./seo/google-official-seo-guide/)** | Google 공식 SEO 가이드: 검색 최적화, 크롤링, 인덱싱 모범 사례 | `references` |
 | **[web-performance-seo](./seo/web-performance-seo/)** | PageSpeed/Lighthouse 접근성 오류 수정으로 SEO 최적화 | |
 
-### 🧠 계획 & 워크플로
+</details>
+
+<details>
+<summary><strong>계획 & 워크플로</strong> · 5</summary>
 
 | 스킬 | 설명 | 포함 |
 |------|------|------|
@@ -173,7 +144,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[brainstorming](./planning/brainstorming/)** | 구현 전 사용자 의도, 요구사항, 설계 탐색 | |
 | **[chat-compactor](./planning/chat-compactor/)** | AI 에이전트의 세션 간 연속성을 위한 세션 요약 생성 | |
 
-### 🐛 디버깅 & 품질
+</details>
+
+<details>
+<summary><strong>디버깅 & 품질</strong> · 5</summary>
 
 | 스킬 | 설명 | 포함 |
 |------|------|------|
@@ -183,7 +157,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[receiving-code-review](./quality/receiving-code-review/)** | 코드 리뷰 피드백의 기술적 엄밀한 처리 | |
 | **[requesting-code-review](./quality/requesting-code-review/)** | 완료된 작업에 대한 포괄적 코드 리뷰 요청 | `templates` |
 
-### 🤖 Agent 오케스트레이션
+</details>
+
+<details>
+<summary><strong>Agent 오케스트레이션</strong> · 4</summary>
 
 | 스킬 | 설명 | 포함 |
 |------|------|------|
@@ -192,14 +169,20 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[using-superpowers](./agent/using-superpowers/)** | 대화에서 스킬을 찾고 사용하는 방법 확립 | |
 | **[writing-skills](./agent/writing-skills/)** | 배포 전 스킬 생성, 편집, 검증 | `scripts` `templates` `examples` |
 
-### 🔧 Git & 개발 워크플로
+</details>
+
+<details>
+<summary><strong>Git & 개발 워크플로</strong> · 2</summary>
 
 | 스킬 | 설명 | 포함 |
 |------|------|------|
 | **[using-git-worktrees](./git-workflow/using-git-worktrees/)** | 기능 개발을 위한 격리된 git worktree 생성 | |
 | **[finishing-a-development-branch](./git-workflow/finishing-a-development-branch/)** | 완료 가이드: 병합, PR, 정리 옵션 | |
 
-### 🔗 통합 & 자동화
+</details>
+
+<details>
+<summary><strong>통합 & 자동화</strong> · 5</summary>
 
 | 스킬 | 설명 | 포함 |
 |------|------|------|
@@ -209,7 +192,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[daily-news](./integration/daily-news/)** | 3단계 일일 뉴스 리포트 생성기: 메타데이터 수집→요약 생성→리포트 출력. 커스텀 소스 지원 | `scripts` `references` |
 | **[web-access](./integration/web-access/)** | AI 에이전트에게 진정한 웹 브라우징 능력 부여: WebSearch→WebFetch→브라우저 CDP 모드 스마트 채널 선택 | `scripts` `references` |
 
-### 🔺 Vercel 공식
+</details>
+
+<details>
+<summary><strong>Vercel 공식</strong> · 3</summary>
 
 | 스킬 | 설명 | 포함 |
 |------|------|------|
@@ -217,11 +203,14 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | **[vercel-react-best-practices](./vercel/vercel-react-best-practices/)** | Vercel 엔지니어링팀의 45가지 React/Next.js 성능 규칙 | `rules` |
 | **[vercel-web-design-guidelines](./vercel/vercel-web-design-guidelines/)** | 웹 인터페이스 가이드라인 준수를 위한 UI 코드 리뷰 | |
 
----
+</details>
 
-## 📚 공식 스킬 레퍼런스
+## 참고 자료
 
-### Anthropic (Claude)
+<details>
+<summary><strong>공식 스킬 레퍼런스</strong></summary>
+
+#### Anthropic (Claude)
 
 | 스킬 | 설명 | 소스 |
 |------|------|------|
@@ -230,7 +219,7 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | pptx | 슬라이드 읽기/생성/조정 | [anthropics/skills](https://github.com/anthropics/skills) |
 | pdf | PDF에서 텍스트, 테이블, 메타데이터 추출 | [anthropics/skills](https://github.com/anthropics/skills) |
 
-### HuggingFace
+#### HuggingFace
 
 | 스킬 | 설명 | 소스 |
 |------|------|------|
@@ -239,9 +228,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | hf-llm-trainer | 가이드, 헬퍼 스크립트, 비용 추정기 포함 포괄적 훈련 스킬 | [huggingface/skills](https://github.com/huggingface/skills) |
 | hf-paper-publisher | Hugging Face Hub에서 연구 논문 출판 및 관리 도구 | [huggingface/skills](https://github.com/huggingface/skills) |
 
----
+</details>
 
-## 🌐 커뮤니티 스킬 & 컬렉션
+<details>
+<summary><strong>커뮤니티 스킬 & 컬렉션</strong></summary>
 
 | 저장소 | 설명 |
 |--------|------|
@@ -252,9 +242,10 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 | [dmgrok/agent_skills_directory](https://github.com/dmgrok/agent_skills_directory) | npm 스타일 스킬 CLI |
 | [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) | 50+ 검증된 Claude 스킬 |
 
----
+</details>
 
-## ⚙️ IDE/Agent 설정
+<details>
+<summary><strong>IDE/Agent 설정</strong></summary>
 
 ```bash
 git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
@@ -268,9 +259,10 @@ git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 | **Codex (OpenAI)** | `~/.codex/skills/` | `mkdir -p ~/.codex && ln -sf ~/.agents/skills ~/.codex/skills` |
 | **Windsurf** | `~/.codeium/windsurf/skills/` | `mkdir -p ~/.codeium/windsurf && ln -sf ~/.agents/skills ~/.codeium/windsurf/skills` |
 
----
+</details>
 
-## 📖 공식 튜토리얼 & 가이드
+<details>
+<summary><strong>공식 튜토리얼 & 가이드</strong></summary>
 
 - [Claude에서 Skills 사용하기](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
 - [커스텀 Skills 만들기](https://support.claude.com/en/articles/12512198-creating-custom-skills)
@@ -279,59 +271,37 @@ git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 - [VS Code Agent Skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills)
 - [MCP 공식 문서](https://modelcontextprotocol.io/)
 
----
+</details>
 
-## ❓ FAQ
+<details>
+<summary><strong>FAQ</strong></summary>
 
-### Agent Skills란 무엇인가요?
+#### Agent Skills란 무엇인가요?
 
 AI 어시스턴트에게 특정 작업 수행 방법을 가르치는 지시 파일입니다. 필요할 때만 로드되어 AI가 빠르고 집중력 있게 유지됩니다.
 
-### 이 컬렉션은 다른 스킬 컬렉션과 어떻게 다른가요?
+#### 이 컬렉션은 다른 스킬 컬렉션과 어떻게 다른가요?
 
 대부분의 컬렉션은 **링크 디렉토리**입니다. 이 컬렉션은 스크립트, 템플릿, 레퍼런스 문서를 포함한 **47 완전한 스킬 구현**을 제공합니다.
 
-### Agent Skills와 파인튜닝의 차이점은?
+#### Agent Skills와 파인튜닝의 차이점은?
 
 파인튜닝은 AI의 사고를 영구적으로 변경합니다(비용이 많이 들고 업데이트가 어려움). Agent Skills는 단순한 지시 파일로, AI 자체를 변경하지 않고 언제든 업데이트, 교환, 공유할 수 있습니다.
 
-### Agent Skills와 MCP의 차이점은?
+#### Agent Skills와 MCP의 차이점은?
 
 상호 보완적입니다:
 - **Agent Skills** = AI에게 *방법*을 가르침 (워크플로, 모범 사례)
 - **MCP** = AI가 *접근*하도록 도움 (API, 데이터베이스, 외부 도구)
 
-### 여러 IDE에서 동시에 사용할 수 있나요?
+#### 여러 IDE에서 동시에 사용할 수 있나요?
 
 네! `install.sh` 스크립트를 사용하면 모든 IDE에 동시에 스킬을 설정할 수 있습니다.
 
----
+</details>
 
-## 🤝 기여하기
-
-기여를 환영합니다! **[CONTRIBUTING.md](CONTRIBUTING.md)**에서 전체 가이드라인을 확인하세요.
-
----
-
-## 📜 라이선스
-
-MIT License — [LICENSE](LICENSE)를 참조하세요.
-
----
-
-## ⭐ Star 기록
-
-<a href="https://star-history.com/#MavCui/Agent-Skills-Hunter&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
- </picture>
-</a>
-
----
-
-## 📚 참고 자료
+<details>
+<summary><strong>참고 자료</strong></summary>
 
 - [Anthropic: Claude에서 Skills 사용하기](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
 - [Claude Code Skills 문서](https://code.claude.com/docs/en/skills)
@@ -339,12 +309,21 @@ MIT License — [LICENSE](LICENSE)를 참조하세요.
 - [OpenAI Codex Skills](https://developers.openai.com/codex/skills)
 - [Model Context Protocol 문서](https://modelcontextprotocol.io/)
 
----
+</details>
 
-<div align="center">
+## 정돈을 유지하는 방법
 
-**AI Agent 커뮤니티를 위해 ❤️ 로 제작**
+CI가 모든 `SKILL.md`의 이름과 설명을 확인하고, [카탈로그](./CATALOG.md)에 없는 스킬이 있으면 실패합니다.
 
-*궁극의 프로덕션 레디 Agent 스킬 라이브러리*
+<details>
+<summary><strong>기여하기</strong></summary>
 
-</div>
+기여를 환영합니다! **[CONTRIBUTING.md](CONTRIBUTING.md)**에서 전체 가이드라인을 확인하세요.
+
+</details>
+
+## 출처와 라이선스
+
+각 스킬에는 원저자의 라이선스가 적용됩니다. 자세한 내용은 [영어 문서](./README.md#sources-and-licenses)를 참고하세요. `docx`, `pdf`, `pptx`, `xlsx`는 라이선스 제한으로 포함하지 않았으며 [anthropics/skills](https://github.com/anthropics/skills)에서 받을 수 있습니다.
+
+MIT: `skillctl`, `install.sh`, `CATALOG.md`. [LICENSE](LICENSE)
