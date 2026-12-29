@@ -1,26 +1,12 @@
-# Ultimate Agent Skills Collection
+# Agent Skills Hunter
 
-<div align="center">
-
-<img src="https://img.shields.io/badge/스킬-51+-blueviolet?style=for-the-badge" alt="스킬 수" />
-<img src="https://img.shields.io/badge/품질-프리미엄-gold?style=for-the-badge" alt="품질" />
-<img src="https://img.shields.io/badge/라이선스-MIT-green?style=for-the-badge" alt="라이선스" />
-<img src="https://img.shields.io/badge/언어-6종-blue?style=for-the-badge" alt="언어" />
-
-<br />
-
-<img src="https://img.shields.io/github/stars/ZhanlinCui/Ultimate-Agent-Skills-Collection?style=social" alt="Stars" />
-<img src="https://img.shields.io/github/forks/ZhanlinCui/Ultimate-Agent-Skills-Collection?style=social" alt="Forks" />
-<img src="https://img.shields.io/github/last-commit/ZhanlinCui/Ultimate-Agent-Skills-Collection" alt="최근 커밋" />
-<img src="https://img.shields.io/github/contributors/ZhanlinCui/Ultimate-Agent-Skills-Collection" alt="기여자" />
-
-**인터넷에서 가장 포괄적인 프로덕션 레디 Agent 스킬 라이브러리**
-
-*단순한 링크가 아닙니다 — 스크립트, 템플릿, 레퍼런스를 포함한 완전한 구현으로, 바로 사용할 수 있습니다.*
+**47개의 Agent 스킬을 한 저장소에 모았습니다. IDE별로 명령 하나로 켜고 끌 수 있습니다.**
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [Español](./README.es.md)
 
-</div>
+![Stars](https://img.shields.io/github/stars/MavCui/Agent-Skills-Hunter?style=flat-square)
+
+> 각 스킬에는 원저자의 라이선스가 적용됩니다. 자세한 내용은 [영어 문서](./README.md#-sources-and-licenses)를 참고하세요. `docx`, `pdf`, `pptx`, `xlsx`는 라이선스 제한으로 포함하지 않았으며 [anthropics/skills](https://github.com/anthropics/skills)에서 받을 수 있습니다.
 
 ---
 
@@ -72,13 +58,13 @@
 
 | 기능 | 링크 디렉토리 | **이 컬렉션** |
 |------|-------------|-------------|
-| 콘텐츠 | 외부 링크만 | **51+ 완전한 스킬 구현** |
-| 스크립트 | ❌ | ✅ 14+ 스킬에 헬퍼 스크립트 |
+| 콘텐츠 | 외부 링크만 | **47 완전한 스킬 구현** |
+| 스크립트 | ❌ | ✅ 13 스킬에 헬퍼 스크립트 |
 | 템플릿 | ❌ | ✅ 바로 사용 가능한 템플릿 |
 | 레퍼런스 | ❌ | ✅ 엄선된 참고 문서 |
 | 사용성 | 50+ 저장소 방문 필요 | **한 번 클론으로 모두 사용 가능** |
-| 품질 | 편차가 큼 | **엄선 및 테스트 완료** |
-| IDE 지원 | 제한적 | **10+ IDE 원클릭 설정** |
+| 품질 | 편차가 큼 | **CI로 구조 검증** |
+| IDE 지원 | 제한적 | **10 IDE 원클릭 설정** |
 | 설치 프로그램 | ❌ | ✅ **원클릭 설치 스크립트** |
 
 ---
@@ -107,8 +93,8 @@
 ### 방법 1: 원클릭 설치 (권장)
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git
-cd Ultimate-Agent-Skills-Collection
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git
+cd Agent-Skills-Hunter
 chmod +x install.sh
 ./install.sh
 ```
@@ -116,7 +102,7 @@ chmod +x install.sh
 ### 방법 2: 수동 설정
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 mkdir -p ~/.cursor
 ln -sf ~/.agents/skills ~/.cursor/skills
 ```
@@ -141,10 +127,6 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 
 | 스킬 | 설명 | 포함 |
 |------|------|------|
-| **[docx](./docs/docx/)** | 변경 추적 및 댓글 기능을 갖춘 Word 문서 생성/편집 | `scripts` `templates` `references` |
-| **[pdf](./docs/pdf/)** | PDF 조작 — 텍스트/테이블 추출, 생성, 병합/분할, 폼 처리 | `scripts` |
-| **[pptx](./docs/pptx/)** | PowerPoint 프레젠테이션 생성/편집, 레이아웃, 발표자 노트 | `scripts` `references` |
-| **[xlsx](./docs/xlsx/)** | 스프레드시트 생성/편집, 수식, 서식, 데이터 분석 | `scripts` |
 | **[doc-coauthoring](./docs/doc-coauthoring/)** | 문서 및 제안서 공동 작성 구조화 워크플로 | |
 | **[internal-comms](./docs/internal-comms/)** | 내부 커뮤니케이션 작성: 상태 보고서, 뉴스레터, FAQ, 인시던트 보고서 | `templates` |
 | **[github-release-assistant](./docs/github-release-assistant/)** | 이중 언어 GitHub 릴리스 문서 생성 (영어 + 중국어) | `scripts` `templates` `references` |
@@ -271,7 +253,7 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 ## ⚙️ IDE/Agent 설정
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 ```
 
 | IDE | 기본 스킬 경로 | 심볼릭 링크 명령 |
@@ -303,7 +285,7 @@ AI 어시스턴트에게 특정 작업 수행 방법을 가르치는 지시 파�
 
 ### 이 컬렉션은 다른 스킬 컬렉션과 어떻게 다른가요?
 
-대부분의 컬렉션은 **링크 디렉토리**입니다. 이 컬렉션은 스크립트, 템플릿, 레퍼런스 문서를 포함한 **51+ 완전한 스킬 구현**을 제공합니다.
+대부분의 컬렉션은 **링크 디렉토리**입니다. 이 컬렉션은 스크립트, 템플릿, 레퍼런스 문서를 포함한 **47 완전한 스킬 구현**을 제공합니다.
 
 ### Agent Skills와 파인튜닝의 차이점은?
 
@@ -335,11 +317,11 @@ MIT License — [LICENSE](LICENSE)를 참조하세요.
 
 ## ⭐ Star 기록
 
-<a href="https://star-history.com/#ZhanlinCui/Ultimate-Agent-Skills-Collection&Date">
+<a href="https://star-history.com/#MavCui/Agent-Skills-Hunter&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
  </picture>
 </a>
 

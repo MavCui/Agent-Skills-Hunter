@@ -1,26 +1,12 @@
-# Ultimate Agent Skills Collection
+# Agent Skills Hunter
 
-<div align="center">
-
-<img src="https://img.shields.io/badge/スキル-51+-blueviolet?style=for-the-badge" alt="スキル数" />
-<img src="https://img.shields.io/badge/品質-プレミアム-gold?style=for-the-badge" alt="品質" />
-<img src="https://img.shields.io/badge/ライセンス-MIT-green?style=for-the-badge" alt="ライセンス" />
-<img src="https://img.shields.io/badge/言語-6種-blue?style=for-the-badge" alt="言語" />
-
-<br />
-
-<img src="https://img.shields.io/github/stars/ZhanlinCui/Ultimate-Agent-Skills-Collection?style=social" alt="Stars" />
-<img src="https://img.shields.io/github/forks/ZhanlinCui/Ultimate-Agent-Skills-Collection?style=social" alt="Forks" />
-<img src="https://img.shields.io/github/last-commit/ZhanlinCui/Ultimate-Agent-Skills-Collection" alt="最終コミット" />
-<img src="https://img.shields.io/github/contributors/ZhanlinCui/Ultimate-Agent-Skills-Collection" alt="コントリビューター" />
-
-**インターネット上で最も包括的な本番対応 Agent スキルライブラリ**
-
-*リンクだけではありません — スクリプト、テンプレート、リファレンスを含む完全な実装で、すぐに使えます。*
+**47 個の Agent スキルを 1 つのリポジトリに収録。IDE ごとにコマンドで有効・無効を切り替えられます。**
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [한국어](./README.ko.md) | [Español](./README.es.md)
 
-</div>
+![Stars](https://img.shields.io/github/stars/MavCui/Agent-Skills-Hunter?style=flat-square)
+
+> 各スキルには原作者のライセンスが適用されます。詳細は[英語版](./README.md#-sources-and-licenses)をご覧ください。`docx`、`pdf`、`pptx`、`xlsx` はライセンス上の制限により収録していません。[anthropics/skills](https://github.com/anthropics/skills) から入手してください。
 
 ---
 
@@ -72,20 +58,20 @@
 
 | 特徴 | リンクディレクトリ | **このコレクション** |
 |------|-----------------|-------------------|
-| コンテンツ | 外部リンクのみ | **51+ 完全なスキル実装** |
-| スクリプト | ❌ | ✅ 14+ スキルにヘルパースクリプト |
+| コンテンツ | 外部リンクのみ | **47 完全なスキル実装** |
+| スクリプト | ❌ | ✅ 13 スキルにヘルパースクリプト |
 | テンプレート | ❌ | ✅ すぐに使えるテンプレート |
 | リファレンス | ❌ | ✅ 厳選されたリファレンスドキュメント |
 | 使いやすさ | 50+ のリポジトリを訪問 | **一度クローンですべて利用可能** |
-| 品質 | ばらつきあり | **厳選・テスト済み** |
-| IDE対応 | 限定的 | **10+ IDE ワンクリック設定** |
+| 品質 | ばらつきあり | **CI で構造を検証** |
+| IDE対応 | 限定的 | **10 IDE ワンクリック設定** |
 | インストーラー | ❌ | ✅ **ワンクリックインストールスクリプト** |
 
 ### 含まれるもの
 
-- ✅ **51+ 本番対応スキル** — 完全な実装、リンクだけではない
+- ✅ **47 本番対応スキル** — 完全な実装、リンクだけではない
 - ✅ **スクリプト＆テンプレート** — ヘルパースクリプト、ドキュメントテンプレート、コードジェネレーター
-- ✅ **10+ IDE 対応** — Cursor、Claude Code、Copilot、VS Code など
+- ✅ **10 IDE 対応** — Cursor、Claude Code、Copilot、VS Code など
 - ✅ **ワンクリックインストーラー** — `install.sh` がIDEを自動検出してスキルをインストール
 - ✅ **6言語対応** — English、简体中文、繁體中文、日本語、한국어、Español
 - ✅ **整理済み** — 11カテゴリ、一貫した構造、品質チェック済み
@@ -116,8 +102,8 @@
 ### 方法1：ワンクリックインストール（推奨）
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git
-cd Ultimate-Agent-Skills-Collection
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git
+cd Agent-Skills-Hunter
 chmod +x install.sh
 ./install.sh
 ```
@@ -125,7 +111,7 @@ chmod +x install.sh
 ### 方法2：手動セットアップ
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 mkdir -p ~/.cursor
 ln -sf ~/.agents/skills ~/.cursor/skills
 ```
@@ -150,10 +136,6 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 
 | スキル | 説明 | 含む |
 |--------|------|------|
-| **[docx](./docs/docx/)** | Word文書の包括的な作成・編集、変更履歴とコメント対応 | `scripts` `templates` `references` |
-| **[pdf](./docs/pdf/)** | PDF操作 — テキスト/テーブル抽出、作成、結合/分割、フォーム処理 | `scripts` |
-| **[pptx](./docs/pptx/)** | PowerPointプレゼンテーションの作成・編集、レイアウト、発表者ノート | `scripts` `references` |
-| **[xlsx](./docs/xlsx/)** | スプレッドシートの作成・編集、数式・書式・データ分析 | `scripts` |
 | **[doc-coauthoring](./docs/doc-coauthoring/)** | ドキュメントと提案書の共同執筆ワークフロー | |
 | **[internal-comms](./docs/internal-comms/)** | 社内コミュニケーション：ステータスレポート、ニュースレター、FAQ、インシデントレポート | `templates` |
 | **[github-release-assistant](./docs/github-release-assistant/)** | バイリンガルGitHubリリースドキュメント生成（英語+中国語） | `scripts` `templates` `references` |
@@ -293,7 +275,7 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 ### クイックセットアップ
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 ```
 
 ### 対応IDE＆設定パス
@@ -345,7 +327,7 @@ Agent SkillsはAIアシスタントに特定のタスクの実行方法を教え
 
 ### このコレクションは他のスキルコレクションとどう違いますか？
 
-ほとんどのコレクションは外部リポジトリへのリンクを列挙する**リンクディレクトリ**です。このコレクションはスクリプト、テンプレート、リファレンスドキュメントを含む**51+の完全なスキル実装**を収録しています。
+ほとんどのコレクションは外部リポジトリへのリンクを列挙する**リンクディレクトリ**です。このコレクションはスクリプト、テンプレート、リファレンスドキュメントを含む**51の完全なスキル実装**を収録しています。
 
 ### Agent Skills とファインチューニングの違いは？
 
@@ -381,11 +363,11 @@ MIT License — 詳細は [LICENSE](LICENSE) をご覧ください。
 
 ## ⭐ Star 履歴
 
-<a href="https://star-history.com/#ZhanlinCui/Ultimate-Agent-Skills-Collection&Date">
+<a href="https://star-history.com/#MavCui/Agent-Skills-Hunter&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
  </picture>
 </a>
 

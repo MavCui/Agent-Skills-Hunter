@@ -39,9 +39,7 @@ ok()   { echo -e "${GREEN}✓${NC} $*"; }
 warn() { echo -e "${YELLOW}!${NC} $*"; }
 
 skills_source() {
-    if [ -d "${SCRIPT_DIR}/docs/docx" ] && [ -f "${SCRIPT_DIR}/docs/docx/SKILL.md" ]; then
-        echo "$SCRIPT_DIR"
-    elif [ -d "${SCRIPT_DIR}/docx" ] && [ -f "${SCRIPT_DIR}/docx/SKILL.md" ]; then
+    if [ -f "${SCRIPT_DIR}/dev/mcp-builder/SKILL.md" ]; then
         echo "$SCRIPT_DIR"
     elif [ -d "${HOME}/.agents/skills" ]; then
         echo "${HOME}/.agents/skills"
@@ -354,7 +352,7 @@ cmd_update() {
         ok "Skills updated"
     else
         warn "Skills source is not a git repo. Clone from:"
-        echo "  git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills"
+        echo "  git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills"
     fi
 }
 
@@ -393,12 +391,12 @@ cmd_help() {
     echo "  help                     Show this help"
     echo ""
     echo -e "${BOLD}EXAMPLES${NC}"
-    echo "  skillctl list                    # List all 49+ skills"
-    echo "  skillctl search pdf              # Find PDF-related skills"
-    echo "  skillctl info docx               # Show docx skill details"
+    echo "  skillctl list                    # List all skills"
+    echo "  skillctl search obsidian         # Find Obsidian skills"
+    echo "  skillctl info mcp-builder        # Show skill details"
     echo "  skillctl setup cursor            # Configure Cursor IDE"
-    echo "  skillctl enable cursor docx      # Enable just the docx skill"
-    echo "  skillctl disable cursor xlsx     # Disable xlsx for Cursor"
+    echo "  skillctl enable cursor mcp-builder       # Enable one skill"
+    echo "  skillctl disable cursor canvas-design    # Disable one skill"
     echo "  skillctl status                  # Overview of all IDEs"
     echo "  skillctl update                  # Pull latest from GitHub"
     echo ""

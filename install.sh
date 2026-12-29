@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git"
+REPO_URL="https://github.com/MavCui/Agent-Skills-Hunter.git"
 SKILLS_DIR="${HOME}/.agents/skills"
 
 RED='\033[0;31m'
@@ -14,8 +14,8 @@ NC='\033[0m'
 print_banner() {
     echo ""
     echo -e "${CYAN}╔══════════════════════════════════════════════════╗${NC}"
-    echo -e "${CYAN}║  ${BLUE}Ultimate Agent Skills Collection Installer${CYAN}      ║${NC}"
-    echo -e "${CYAN}║  ${NC}49+ Production-Ready Skills for AI Agents${CYAN}        ║${NC}"
+    echo -e "${CYAN}║  ${BLUE}Agent Skills Hunter Installer${CYAN}                    ║${NC}"
+    echo -e "${CYAN}║  ${NC}47 Skills for AI Agents${CYAN}                          ║${NC}"
     echo -e "${CYAN}╚══════════════════════════════════════════════════╝${NC}"
     echo ""
 }
@@ -67,7 +67,7 @@ ensure_skills_source() {
     local script_dir
     script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-    if [ -f "${script_dir}/README.md" ] && [ -d "${script_dir}/docx" ]; then
+    if [ -f "${script_dir}/README.md" ] && [ -f "${script_dir}/dev/mcp-builder/SKILL.md" ]; then
         SKILLS_DIR="$script_dir"
         log_success "Using local skills from: ${SKILLS_DIR}"
         return 0

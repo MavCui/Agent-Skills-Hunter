@@ -1,26 +1,12 @@
-# Ultimate Agent Skills Collection
+# Agent Skills Hunter
 
-<div align="center">
-
-<img src="https://img.shields.io/badge/技能-51+-blueviolet?style=for-the-badge" alt="技能數量" />
-<img src="https://img.shields.io/badge/品質-精選-gold?style=for-the-badge" alt="品質" />
-<img src="https://img.shields.io/badge/授權-MIT-green?style=for-the-badge" alt="授權" />
-<img src="https://img.shields.io/badge/語言-6種-blue?style=for-the-badge" alt="語言" />
-
-<br />
-
-<img src="https://img.shields.io/github/stars/ZhanlinCui/Ultimate-Agent-Skills-Collection?style=social" alt="Stars" />
-<img src="https://img.shields.io/github/forks/ZhanlinCui/Ultimate-Agent-Skills-Collection?style=social" alt="Forks" />
-<img src="https://img.shields.io/github/last-commit/ZhanlinCui/Ultimate-Agent-Skills-Collection" alt="最近提交" />
-<img src="https://img.shields.io/github/contributors/ZhanlinCui/Ultimate-Agent-Skills-Collection" alt="貢獻者" />
-
-**網路上最全面的生產級 Agent 技能庫**
-
-*不只是連結 — 包含腳本、範本和參考文件的完整實作，開箱即用。*
+**47 個 Agent 技能集中在一個儲存庫，用一條命令按 IDE 開啟或關閉。**
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md) | [Español](./README.es.md)
 
-</div>
+![Stars](https://img.shields.io/github/stars/MavCui/Agent-Skills-Hunter?style=flat-square)
+
+> 各技能沿用原作者的授權條款，來源見[英文說明](./README.md#-sources-and-licenses)。`docx`、`pdf`、`pptx`、`xlsx` 因授權限制未收錄，請從 [anthropics/skills](https://github.com/anthropics/skills) 取得。
 
 ---
 
@@ -72,20 +58,20 @@ Skills 是**指令**，不是程式碼。AI 像人類閱讀指南一樣讀取它
 
 | 特性 | 連結目錄 | **本合集** |
 |------|---------|-----------|
-| 內容 | 僅外部連結 | **51+ 完整技能實作** |
-| 腳本 | ❌ | ✅ 14+ 技能包含輔助腳本 |
+| 內容 | 僅外部連結 | **47 完整技能實作** |
+| 腳本 | ❌ | ✅ 13 技能包含輔助腳本 |
 | 範本 | ❌ | ✅ 即用型範本 |
 | 參考文件 | ❌ | ✅ 精選參考文件 |
 | 可用性 | 需要造訪 50+ 個儲存庫 | **複製一次，全部可用** |
-| 品質 | 參差不齊 | **經過精選和測試** |
-| IDE 支援 | 有限 | **10+ IDE 一鍵設定** |
+| 品質 | 參差不齊 | **CI 驗證結構** |
+| IDE 支援 | 有限 | **10 IDE 一鍵設定** |
 | 安裝器 | ❌ | ✅ **一鍵安裝腳本** |
 
 ### 你將獲得
 
-- ✅ **51+ 生產級技能** — 完整實作，不只是連結
+- ✅ **47 生產級技能** — 完整實作，不只是連結
 - ✅ **腳本與範本** — 輔助腳本、文件範本、程式碼產生器
-- ✅ **10+ IDE 支援** — Cursor、Claude Code、Copilot、VS Code 等一鍵設定
+- ✅ **10 IDE 支援** — Cursor、Claude Code、Copilot、VS Code 等一鍵設定
 - ✅ **一鍵安裝器** — `install.sh` 自動偵測你的 IDE 並安裝技能
 - ✅ **6 種語言** — English、简体中文、繁體中文、日本語、한국어、Español
 - ✅ **組織清晰** — 11 個分類，結構一致，品質把關
@@ -116,8 +102,8 @@ Skills 是**指令**，不是程式碼。AI 像人類閱讀指南一樣讀取它
 ### 方式一：一鍵安裝（推薦）
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git
-cd Ultimate-Agent-Skills-Collection
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git
+cd Agent-Skills-Hunter
 chmod +x install.sh
 ./install.sh
 ```
@@ -125,7 +111,7 @@ chmod +x install.sh
 ### 方式二：手動設定
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 mkdir -p ~/.cursor
 ln -sf ~/.agents/skills ~/.cursor/skills
 ```
@@ -150,10 +136,6 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 
 | 技能 | 描述 | 包含 |
 |------|------|------|
-| **[docx](./docs/docx/)** | 全面的 Word 文件建立、編輯，支援修訂和批註 | `scripts` `templates` `references` |
-| **[pdf](./docs/pdf/)** | PDF 操作 — 擷取文字/表格、建立、合併/分割、處理表單 | `scripts` |
-| **[pptx](./docs/pptx/)** | PowerPoint 簡報建立、編輯、版面配置和簡報者備忘稿 | `scripts` `references` |
-| **[xlsx](./docs/xlsx/)** | 試算表建立、編輯，支援公式、格式和資料分析 | `scripts` |
 | **[doc-coauthoring](./docs/doc-coauthoring/)** | 文件和提案協作撰寫的結構化工作流程 | |
 | **[internal-comms](./docs/internal-comms/)** | 撰寫內部通訊：狀態報告、簡報、FAQ、事故報告 | `templates` |
 | **[github-release-assistant](./docs/github-release-assistant/)** | 產生雙語 GitHub 發布文件（英文 + 中文） | `scripts` `templates` `references` |
@@ -280,7 +262,7 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 ## ⚙️ IDE/Agent 設定
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 ```
 
 | IDE | 預設技能路徑 | 符號連結指令 |
@@ -312,7 +294,7 @@ Agent Skills 是教 AI 助手如何完成特定任務的指令檔案。它們按
 
 ### 這個合集和其他技能合集有什麼不同？
 
-大多數合集是**連結目錄**。這個合集包含 **51+ 完整技能實作**，附帶腳本、範本和參考文件。
+大多數合集是**連結目錄**。這個合集包含 **47 完整技能實作**，附帶腳本、範本和參考文件。
 
 ### Agent Skills 和微調有什麼區別？
 
@@ -344,11 +326,11 @@ MIT License — 詳見 [LICENSE](LICENSE)。
 
 ## ⭐ Star 歷史
 
-<a href="https://star-history.com/#ZhanlinCui/Ultimate-Agent-Skills-Collection&Date">
+<a href="https://star-history.com/#MavCui/Agent-Skills-Hunter&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
  </picture>
 </a>
 

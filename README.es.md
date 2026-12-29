@@ -1,26 +1,12 @@
-# Ultimate Agent Skills Collection
+# Agent Skills Hunter
 
-<div align="center">
-
-<img src="https://img.shields.io/badge/Skills-51+-blueviolet?style=for-the-badge" alt="Skills Count" />
-<img src="https://img.shields.io/badge/Calidad-Premium-gold?style=for-the-badge" alt="Calidad" />
-<img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia" />
-<img src="https://img.shields.io/badge/Idiomas-6-blue?style=for-the-badge" alt="Idiomas" />
-
-<br />
-
-<img src="https://img.shields.io/github/stars/ZhanlinCui/Ultimate-Agent-Skills-Collection?style=social" alt="Stars" />
-<img src="https://img.shields.io/github/forks/ZhanlinCui/Ultimate-Agent-Skills-Collection?style=social" alt="Forks" />
-<img src="https://img.shields.io/github/last-commit/ZhanlinCui/Ultimate-Agent-Skills-Collection" alt="Último Commit" />
-<img src="https://img.shields.io/github/contributors/ZhanlinCui/Ultimate-Agent-Skills-Collection" alt="Contribuidores" />
-
-**La biblioteca de Agent Skills lista para producción más completa de Internet**
-
-*No solo enlaces — implementaciones completas con scripts, plantillas y referencias, listas para usar hoy.*
+**47 skills para agentes en un solo repositorio, con una CLI que activa o desactiva cada una por IDE.**
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md)
 
-</div>
+![Stars](https://img.shields.io/github/stars/MavCui/Agent-Skills-Hunter?style=flat-square)
+
+> Cada skill conserva la licencia de su autor original; consulta la [versión en inglés](./README.md#-sources-and-licenses). `docx`, `pdf`, `pptx` y `xlsx` no se incluyen por restricciones de licencia. Puedes obtenerlas en [anthropics/skills](https://github.com/anthropics/skills).
 
 ---
 
@@ -72,13 +58,13 @@ La mayoría de las listas "awesome" de skills son solo **directorios de enlaces*
 
 | Característica | Directorios de enlaces | **Esta colección** |
 |---------------|----------------------|-------------------|
-| Contenido | Solo enlaces externos | **51+ implementaciones completas** |
-| Scripts | ❌ | ✅ 14+ skills con scripts auxiliares |
+| Contenido | Solo enlaces externos | **47 implementaciones completas** |
+| Scripts | ❌ | ✅ 13 skills con scripts auxiliares |
 | Plantillas | ❌ | ✅ Plantillas listas para usar |
 | Referencias | ❌ | ✅ Documentación de referencia curada |
 | Usabilidad | Visitar 50+ repos | **Clonar una vez, usar todo** |
-| Calidad | Varía mucho | **Curado y probado** |
-| Soporte IDE | Limitado | **10+ IDEs configuración un clic** |
+| Calidad | Varía mucho | **Estructura validada por CI** |
+| Soporte IDE | Limitado | **10 IDEs configuración un clic** |
 | Instalador | ❌ | ✅ **Script de instalación un clic** |
 
 ---
@@ -107,8 +93,8 @@ La mayoría de las listas "awesome" de skills son solo **directorios de enlaces*
 ### Opción 1: Instalación un clic (Recomendado)
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git
-cd Ultimate-Agent-Skills-Collection
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git
+cd Agent-Skills-Hunter
 chmod +x install.sh
 ./install.sh
 ```
@@ -116,7 +102,7 @@ chmod +x install.sh
 ### Opción 2: Configuración manual
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 mkdir -p ~/.cursor
 ln -sf ~/.agents/skills ~/.cursor/skills
 ```
@@ -141,10 +127,6 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 
 | Skill | Descripción | Incluye |
 |-------|-------------|---------|
-| **[docx](./docs/docx/)** | Creación/edición integral de documentos Word con control de cambios | `scripts` `templates` `references` |
-| **[pdf](./docs/pdf/)** | Manipulación de PDF — extraer texto/tablas, crear, combinar/dividir | `scripts` |
-| **[pptx](./docs/pptx/)** | Creación/edición de presentaciones PowerPoint, diseños, notas | `scripts` `references` |
-| **[xlsx](./docs/xlsx/)** | Creación/edición de hojas de cálculo, fórmulas, formato, análisis | `scripts` |
 | **[doc-coauthoring](./docs/doc-coauthoring/)** | Flujo de trabajo estructurado para coautoría de documentos | |
 | **[internal-comms](./docs/internal-comms/)** | Comunicaciones internas: reportes, newsletters, FAQ, incidentes | `templates` |
 | **[github-release-assistant](./docs/github-release-assistant/)** | Documentación de releases bilingüe (inglés + chino) | `scripts` `templates` `references` |
@@ -271,7 +253,7 @@ ln -sf ~/.agents/skills ~/.cursor/skills
 ## ⚙️ Configuración IDE/Agent
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 ```
 
 | IDE | Ruta de Skills | Comando Symlink |
@@ -303,7 +285,7 @@ Son archivos de instrucciones que enseñan a asistentes de IA cómo realizar tar
 
 ### ¿Cómo se diferencia esta colección de otras?
 
-La mayoría son **directorios de enlaces**. Esta colección contiene **51+ implementaciones completas** con scripts, plantillas y documentación de referencia.
+La mayoría son **directorios de enlaces**. Esta colección contiene **47 implementaciones completas** con scripts, plantillas y documentación de referencia.
 
 ### ¿Cuál es la diferencia entre Agent Skills y fine-tuning?
 
@@ -335,11 +317,11 @@ MIT License — ver [LICENSE](LICENSE) para detalles.
 
 ## ⭐ Historial de Stars
 
-<a href="https://star-history.com/#ZhanlinCui/Ultimate-Agent-Skills-Collection&Date">
+<a href="https://star-history.com/#MavCui/Agent-Skills-Hunter&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
  </picture>
 </a>
 

@@ -1,4 +1,4 @@
-# Contributing to Ultimate Agent Skills Collection
+# Contributing to Agent Skills Hunter
 
 Thank you for your interest in contributing! This guide will help you add new skills, improve existing ones, or help with translations.
 
@@ -172,7 +172,7 @@ Before submitting, verify:
 
 ## Questions?
 
-- Open a [GitHub Issue](https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection/issues) for questions
+- Open a [GitHub Issue](https://github.com/MavCui/Agent-Skills-Hunter/issues) for questions
 - Use the **Skill Submission** template to propose new skills
 - Check existing issues before creating new ones
 

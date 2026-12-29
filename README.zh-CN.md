@@ -1,26 +1,12 @@
-# Ultimate Agent Skills Collection
+# Agent Skills Hunter
 
-<div align="center">
-
-<img src="https://img.shields.io/badge/技能-51+-blueviolet?style=for-the-badge" alt="技能数量" />
-<img src="https://img.shields.io/badge/品质-精选-gold?style=for-the-badge" alt="品质" />
-<img src="https://img.shields.io/badge/许可证-MIT-green?style=for-the-badge" alt="许可证" />
-<img src="https://img.shields.io/badge/语言-6种-blue?style=for-the-badge" alt="语言" />
-
-<br />
-
-<img src="https://img.shields.io/github/stars/ZhanlinCui/Ultimate-Agent-Skills-Collection?style=social" alt="Stars" />
-<img src="https://img.shields.io/github/forks/ZhanlinCui/Ultimate-Agent-Skills-Collection?style=social" alt="Forks" />
-<img src="https://img.shields.io/github/last-commit/ZhanlinCui/Ultimate-Agent-Skills-Collection" alt="最近提交" />
-<img src="https://img.shields.io/github/contributors/ZhanlinCui/Ultimate-Agent-Skills-Collection" alt="贡献者" />
-
-**互联网上最全面的生产级 Agent 技能库**
-
-*不只是链接 — 包含脚本、模板和参考文档的完整实现，开箱即用。*
+**47 个 Agent 技能集中在一个仓库，用一条命令按 IDE 开启或关闭。**
 
 [English](./README.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md) | [Español](./README.es.md)
 
-</div>
+![Stars](https://img.shields.io/github/stars/MavCui/Agent-Skills-Hunter?style=flat-square)
+
+> 各技能沿用原作者的许可条款，来源见[英文说明](./README.md#-sources-and-licenses)。`docx`、`pdf`、`pptx`、`xlsx` 因许可限制未收录，请从 [anthropics/skills](https://github.com/anthropics/skills) 获取。
 
 ---
 
@@ -57,9 +43,9 @@ Agent Skills 是扩展 AI 编程代理能力的模块化指令包。每个技能
 
 | | 链接列表 | **本技能库** |
 |---|---|---|
-| **你得到什么** | 指向 50+ 外部仓库的 URL | **51+ 完整实现，一个仓库搞定** |
-| **脚本** | 自己去各个仓库找 | **23 个技能附带可运行脚本** |
-| **模板** | 没有 | **14 个技能附带即用模板** |
+| **你得到什么** | 指向 50+ 外部仓库的 URL | **47 完整实现，一个仓库搞定** |
+| **脚本** | 自己去各个仓库找 | **13 个技能附带脚本** |
+| **模板** | 没有 | **部分技能附带模板** |
 | **安装** | 手动，逐个仓库 | **`skillctl` CLI — 一条命令** |
 | **管理** | 做不到 | **按 IDE、按技能启用/停用** |
 | **更新** | 每个仓库单独 `git pull` | **`skillctl update` — 一条命令** |
@@ -67,10 +53,10 @@ Agent Skills 是扩展 AI 编程代理能力的模块化指令包。每个技能
 
 ### 核心优势
 
-- **`skillctl` CLI** — 首个技能管理器。从终端搜索、启用、停用、更新技能，按 IDE 精确控制
-- **51+ 完整技能** — 不是链接。真实的 `SKILL.md` + 脚本 + 模板 + 参考文档，全在一个仓库
-- **11 个 IDE 支持** — Cursor、Claude Code、Copilot、VS Code、Codex、Windsurf、Gemini CLI 等
-- **按技能控制** — 不想要全部 51 个？按 IDE 只启用你需要的
+- **`skillctl` CLI** — 从终端搜索、启用、停用、更新技能，按 IDE 精确控制
+- **47 完整技能** — 不是链接。真实的 `SKILL.md` + 脚本 + 模板 + 参考文档，全在一个仓库
+- **支持 10 个 IDE** — Cursor、Claude Code、Copilot、VS Code、Codex、Windsurf、Gemini CLI 等
+- **按技能控制** — 不想要全部 47 个？按 IDE 只启用你需要的
 - **CI 验证** — GitHub Actions 验证每个 SKILL.md 的结构有效性
 - **6 种语言** — EN、简体中文、繁體中文、日本語、한국어、Español
 
@@ -102,7 +88,7 @@ Agent Skills 是扩展 AI 编程代理能力的模块化指令包。每个技能
 ### 1. 克隆并使用 `skillctl`（推荐）
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/agent-skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/agent-skills
 cd ~/agent-skills
 
 # 查看所有可用技能
@@ -113,8 +99,8 @@ cd ~/agent-skills
 ./skillctl setup all           # 一次配置所有检测到的 IDE
 
 # 按需启用/停用单个技能
-./skillctl enable cursor docx
-./skillctl disable cursor xlsx
+./skillctl enable cursor mcp-builder
+./skillctl disable cursor canvas-design
 ./skillctl search "testing"
 ./skillctl status              # 查看各 IDE 的技能状态
 ./skillctl update              # 从 GitHub 拉取最新版本
@@ -129,7 +115,7 @@ chmod +x install.sh && ./install.sh
 ### 3. 手动符号链接
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 ```
 
@@ -153,10 +139,6 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 
 | 技能 | 描述 | 包含 |
 |------|------|------|
-| **[docx](./docs/docx/)** | 全面的 Word 文档创建、编辑，支持修订和批注 | `scripts` `templates` `references` |
-| **[pdf](./docs/pdf/)** | PDF 操作 — 提取文本/表格、创建、合并/拆分、处理表单 | `scripts` |
-| **[pptx](./docs/pptx/)** | PowerPoint 演示文稿创建、编辑、布局和演讲者备注 | `scripts` `references` |
-| **[xlsx](./docs/xlsx/)** | 电子表格创建、编辑，支持公式、格式和数据分析 | `scripts` |
 | **[doc-coauthoring](./docs/doc-coauthoring/)** | 文档和提案协作编写的结构化工作流 | |
 | **[internal-comms](./docs/internal-comms/)** | 编写内部通信：状态报告、简报、FAQ、事故报告 | `templates` |
 | **[github-release-assistant](./docs/github-release-assistant/)** | 生成双语 GitHub 发布文档（英文 + 中文） | `scripts` `templates` `references` |
@@ -303,7 +285,7 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 
 ```bash
 # 克隆合集
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 ```
 
 ### 支持的 IDE 与配置路径
@@ -325,7 +307,7 @@ git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.
 ### 一键配置所有 IDE
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 
 mkdir -p ~/.cursor ~/.claude ~/.copilot ~/.codex ~/.gemini ~/.gemini/antigravity \
          ~/.codeium/windsurf ~/.config/opencode ~/.config/agents ~/.iflow
@@ -379,7 +361,7 @@ Agent Skills 是教 AI 助手如何完成特定任务的指令文件。把它们
 
 ### 这个合集和其他技能合集有什么不同？
 
-大多数合集是**链接目录** — 它们列出指向外部仓库的链接。这个合集包含 **51+ 完整技能实现**，附带脚本、模板和参考文档。克隆一次就能获得所有可用的内容。
+大多数合集是**链接目录** — 它们列出指向外部仓库的链接。这个合集包含 **47 完整技能实现**，附带脚本、模板和参考文档。克隆一次就能获得所有可用的内容。
 
 ### Agent Skills 和微调有什么区别？
 
@@ -418,7 +400,7 @@ Agent Skills 是教 AI 助手如何完成特定任务的指令文件。把它们
 | 分类 | 数量 | 亮点 |
 |------|------|------|
 | 🎨 创意与设计 | 7 | algorithmic-art, frontend-design, ui-ux-pro-max |
-| 📄 文档技能 | 7 | docx, pdf, pptx, xlsx |
+| 📄 文档技能 | 3 | doc-coauthoring, internal-comms, github-release-assistant |
 | 📝 Obsidian 知识管理 | 5 | obsidian-helper, obsidian-bases, project-to-obsidian |
 | 🛠️ 开发与技术 | 6 | mcp-builder, webapp-testing, skill-creator |
 | 🔍 SEO 与性能 | 2 | google-official-seo-guide, web-performance-seo |
@@ -472,11 +454,11 @@ MIT 许可证 — 详见 [LICENSE](LICENSE)。
 
 ## ⭐ Star 历史
 
-<a href="https://star-history.com/#ZhanlinCui/Ultimate-Agent-Skills-Collection&Date">
+<a href="https://star-history.com/#MavCui/Agent-Skills-Hunter&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
  </picture>
 </a>
 

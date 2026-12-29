@@ -12,7 +12,7 @@ A clear and concise description of what the bug is.
 
 ## Affected Skill
 
-- **Skill Name**: (e.g., `docx`, `mcp-builder`)
+- **Skill Name**: (e.g., `mcp-builder`, `canvas-design`)
 - **File**: (e.g., `SKILL.md`, `scripts/build.py`)
 
 ## Steps to Reproduce

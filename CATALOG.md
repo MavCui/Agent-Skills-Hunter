@@ -9,7 +9,7 @@ This catalog provides multiple ways to discover the right skill for your needs.
 | Category | Skills | Count |
 |----------|--------|-------|
 | 🎨 Creative & Design | algorithmic-art, canvas-design, frontend-design, brand-guidelines, theme-factory, slack-gif-creator, ui-ux-pro-max | 7 |
-| 📄 Document Skills | docx, pdf, pptx, xlsx, doc-coauthoring, internal-comms, github-release-assistant | 7 |
+| 📄 Document Skills | doc-coauthoring, internal-comms, github-release-assistant | 3 |
 | 📝 Obsidian Knowledge | obsidian-helper, obsidian-bases, obsidian-markdown, project-to-obsidian, json-canvas | 5 |
 | 🛠️ Development | mcp-builder, webapp-testing, web-artifacts-builder, skill-creator, deploying-to-production, internationalizing-websites | 6 |
 | 🔍 SEO & Performance | google-official-seo-guide, web-performance-seo | 2 |
@@ -33,10 +33,6 @@ These skills include executable helper scripts:
 | algorithmic-art | Creative | JavaScript (p5.js generator) |
 | slack-gif-creator | Creative | GIF generation |
 | ui-ux-pro-max | Creative | CLI search tool |
-| docx | Document | Python (document builder) |
-| pdf | Document | Python (PDF tools) |
-| pptx | Document | Python (presentation builder) |
-| xlsx | Document | Python (spreadsheet tools) |
 | github-release-assistant | Document | Python (release generator) |
 | obsidian-helper | Obsidian | MCP integration |
 | project-to-obsidian | Obsidian | Conversion scripts |
@@ -62,7 +58,6 @@ These skills include executable helper scripts:
 |-------|--------------|
 | algorithmic-art | JavaScript generator template, HTML viewer |
 | theme-factory | Theme configuration templates |
-| docx | XML document templates |
 | internal-comms | Communication document templates |
 | github-release-assistant | Release note templates |
 | project-to-obsidian | Knowledge base templates |
@@ -80,8 +75,6 @@ These skills include executable helper scripts:
 | Skill | Reference Content |
 |-------|-------------------|
 | ui-ux-pro-max | 50+ design styles, 97 color palettes, 57 font pairings |
-| docx | OOXML schemas, XML format documentation |
-| pptx | OOXML presentation schemas |
 | obsidian-helper | MCP configuration, plugin documentation |
 | google-official-seo-guide | Google Search documentation |
 | systematic-debugging | Debug methodology references |
@@ -93,7 +86,7 @@ These skills include executable helper scripts:
 
 ## By Agent Compatibility
 
-All 51 skills are compatible with any agent that supports the SKILL.md standard. Skills have been specifically tested with:
+All 47 skills are compatible with any agent that supports the SKILL.md standard. Supported tools and paths:
 
 | Agent | All Skills | Notes |
 |-------|-----------|-------|
@@ -113,7 +106,7 @@ All 51 skills are compatible with any agent that supports the SKILL.md standard.
 ## By Use Case
 
 ### "I want to create documents"
-→ [docx](./docs/docx/), [pdf](./docs/pdf/), [pptx](./docs/pptx/), [xlsx](./docs/xlsx/), [internal-comms](./docs/internal-comms/)
+→ [doc-coauthoring](./docs/doc-coauthoring/), [internal-comms](./docs/internal-comms/)
 
 ### "I want to build a beautiful UI"
 → [frontend-design](./creative/frontend-design/), [ui-ux-pro-max](./creative/ui-ux-pro-max/), [brand-guidelines](./creative/brand-guidelines/), [theme-factory](./creative/theme-factory/)
@@ -160,10 +153,10 @@ All 51 skills are compatible with any agent that supports the SKILL.md standard.
 
 | Metric | Value |
 |--------|-------|
-| Total Skills | 51 |
-| Skills with Scripts | 25 (49%) |
-| Skills with Templates | 14 (29%) |
-| Skills with References | 9 (18%) |
+| Total Skills | 47 |
+| Skills with a `scripts/` directory | 13 |
+| Skills with Templates | 13 |
+| Skills with References | 7 |
 | Categories | 11 |
 | Supported Languages | 6 |
-| Compatible IDEs | 11+ |
+| IDEs managed by `skillctl` | 10 |

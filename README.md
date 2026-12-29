@@ -1,26 +1,20 @@
-# Ultimate Agent Skills Collection
+# Agent Skills Hunter
 
-<div align="center">
+**47 agent skills in one repository, with a CLI that turns each one on or off per IDE.**
 
-<img src="https://img.shields.io/badge/Skills-51+-blueviolet?style=for-the-badge" alt="Skills Count" />
-<img src="https://img.shields.io/badge/Quality-Premium-gold?style=for-the-badge" alt="Quality" />
-<img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License" />
-<img src="https://img.shields.io/badge/Languages-6-blue?style=for-the-badge" alt="Languages" />
-
-<br />
-
-<img src="https://img.shields.io/github/stars/ZhanlinCui/Ultimate-Agent-Skills-Collection?style=social" alt="Stars" />
-<img src="https://img.shields.io/github/forks/ZhanlinCui/Ultimate-Agent-Skills-Collection?style=social" alt="Forks" />
-<img src="https://img.shields.io/github/last-commit/ZhanlinCui/Ultimate-Agent-Skills-Collection" alt="Last Commit" />
-<img src="https://img.shields.io/github/contributors/ZhanlinCui/Ultimate-Agent-Skills-Collection" alt="Contributors" />
-
-**The Most Comprehensive Production-Ready Agent Skills Library on the Internet**
-
-*Not just links — real implementations with scripts, templates, and references you can use today.*
+[Browse the catalog](CATALOG.md) · [Quick start](#-quick-start) · [Contribute](CONTRIBUTING.md)
 
 [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md) | [Español](./README.es.md)
 
-</div>
+![Stars](https://img.shields.io/github/stars/MavCui/Agent-Skills-Hunter?style=flat-square)
+![Last commit](https://img.shields.io/github/last-commit/MavCui/Agent-Skills-Hunter?style=flat-square)
+
+```bash
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/agent-skills
+cd ~/agent-skills
+./skillctl setup cursor                 # link every skill into Cursor
+./skillctl disable cursor canvas-design # then switch off what you do not need
+```
 
 ---
 
@@ -37,7 +31,7 @@
 - [Official Tutorials and Guides](#-official-tutorials-and-guides)
 - [FAQ](#-faq)
 - [Contributing](#-contributing)
-- [License](#-license)
+- [Sources and Licenses](#-sources-and-licenses)
 - [Star History](#-star-history)
 - [References](#-references)
 
@@ -51,28 +45,16 @@ This standard is supported by Claude, Copilot, Codex, Gemini, and more. Skills a
 
 ---
 
-## 🌟 Why This Collection — Not Another Link List
+## 🌟 Why This Collection is Different
 
-There are many "awesome lists" that collect links to skills scattered across GitHub. **This project takes a completely different approach**: every skill lives here, fully implemented, ready to use.
+Most skill lists are links to other repositories. Here the skill files themselves are in one place, so you clone once and choose what each IDE should load.
 
-| | Link Lists | **This Library** |
-|---|---|---|
-| **What you get** | URLs to 50+ external repos | **51+ complete implementations in one repo** |
-| **Scripts** | Go find them yourself | **23 skills include working scripts** |
-| **Templates** | None | **14 skills include ready-to-use templates** |
-| **Install** | Manual, per-repo | **`skillctl` CLI — one command** |
-| **Manage** | Can't | **Enable/disable per IDE, per skill** |
-| **Update** | `git pull` each repo | **`skillctl update` — one command** |
-| **Quality** | Unverified | **CI-validated structure + frontmatter** |
+- **Per-IDE control.** `skillctl` lists, searches, enables, disables and updates skills for ten tools, including Cursor, Claude Code, Copilot, Codex, Windsurf and Gemini CLI.
+- **More than prompts.** 13 of the 47 skills ship with helper scripts; others include templates or reference documents.
+- **Checked structure.** GitHub Actions validates every `SKILL.md`.
+- **Six languages.** Documentation in English, Simplified and Traditional Chinese, Japanese, Korean and Spanish.
 
-### Core Advantages
-
-- **`skillctl` CLI** — The first skill manager. Search, enable, disable, update skills per IDE from your terminal
-- **51+ Complete Skills** — Not links. Real `SKILL.md` + scripts + templates + references, all in one repo
-- **11 IDE Support** — Cursor, Claude Code, Copilot, VS Code, Codex, Windsurf, Gemini CLI, and more
-- **Per-Skill Control** — Don't want all 51? Enable only what you need per IDE
-- **CI Validated** — GitHub Actions verify every SKILL.md has valid structure
-- **6 Languages** — EN, 简体中文, 繁體中文, 日本語, 한국어, Español
+The collection combines skills from several authors. See [Sources and Licenses](#-sources-and-licenses) before you redistribute any of them.
 
 ---
 
@@ -102,7 +84,7 @@ This collection works with all major AI coding agents that support the skill sta
 ### 1. Clone & Use `skillctl` (Recommended)
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/agent-skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/agent-skills
 cd ~/agent-skills
 
 # See all available skills
@@ -113,8 +95,8 @@ cd ~/agent-skills
 ./skillctl setup all           # configure all detected IDEs at once
 
 # Enable/disable individual skills
-./skillctl enable cursor docx
-./skillctl disable cursor xlsx
+./skillctl enable cursor mcp-builder
+./skillctl disable cursor canvas-design
 ./skillctl search "testing"
 ./skillctl status
 ./skillctl update              # pull latest from GitHub
@@ -129,7 +111,7 @@ chmod +x install.sh && ./install.sh
 ### 3. Manual Symlink
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 ```
 
@@ -147,16 +129,12 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | **[brand-guidelines](./creative/brand-guidelines/)** | Apply official brand colors and typography to artifacts | |
 | **[theme-factory](./creative/theme-factory/)** | Style artifacts with 10+ pre-set themes or generate custom themes on-the-fly | `templates` |
 | **[slack-gif-creator](./creative/slack-gif-creator/)** | Create animated GIFs optimized for Slack with proper constraints | `scripts` |
-| **[ui-ux-pro-max](./creative/ui-ux-pro-max/)** | Ultimate UI/UX design intelligence: 50+ styles, 97 color palettes, 57 font pairings, 99 UX guidelines. Supports 10 tech stacks | `scripts` `references` |
+| **[ui-ux-pro-max](./creative/ui-ux-pro-max/)** | UI/UX design reference: 50+ styles, 97 color palettes, 57 font pairings, 99 UX guidelines. Supports 10 tech stacks | `scripts` `references` |
 
 ### 📄 Document Skills
 
 | Skill | Description | Includes |
 |-------|-------------|----------|
-| **[docx](./docs/docx/)** | Comprehensive Word document creation, editing with tracked changes and comments | `scripts` `templates` `references` |
-| **[pdf](./docs/pdf/)** | PDF manipulation — extract text/tables, create, merge/split, handle forms | `scripts` |
-| **[pptx](./docs/pptx/)** | PowerPoint presentation creation, editing, layouts, and speaker notes | `scripts` `references` |
-| **[xlsx](./docs/xlsx/)** | Spreadsheet creation, editing with formulas, formatting, and data analysis | `scripts` |
 | **[doc-coauthoring](./docs/doc-coauthoring/)** | Structured workflow for co-authoring documentation and proposals | |
 | **[internal-comms](./docs/internal-comms/)** | Write internal communications: status reports, newsletters, FAQs, incident reports | `templates` |
 | **[github-release-assistant](./docs/github-release-assistant/)** | Generate bilingual GitHub release documentation (English + Chinese) | `scripts` `templates` `references` |
@@ -303,7 +281,7 @@ Verified community-maintained skills and collections worth exploring:
 
 ```bash
 # Clone the collection
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 ```
 
 ### Supported IDEs & Configuration Paths
@@ -325,7 +303,7 @@ git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.
 ### All-in-One Setup Script
 
 ```bash
-git clone https://github.com/ZhanlinCui/Ultimate-Agent-Skills-Collection.git ~/.agents/skills
+git clone https://github.com/MavCui/Agent-Skills-Hunter.git ~/.agents/skills
 
 mkdir -p ~/.cursor ~/.claude ~/.copilot ~/.codex ~/.gemini ~/.gemini/antigravity \
          ~/.codeium/windsurf ~/.config/opencode ~/.config/agents ~/.iflow
@@ -379,7 +357,7 @@ Agent Skills are instruction files that teach AI assistants how to do specific t
 
 ### How is this different from other skill collections?
 
-Most collections are **link directories** — they list links to external repositories. This collection contains **51+ complete skill implementations** with scripts, templates, and reference documentation. Clone once and you have everything ready to use.
+Most collections are **link directories** — they list links to external repositories. This collection contains **47 complete skills** with scripts, templates, and reference documentation. Clone once and you have everything ready to use.
 
 ### How are Agent Skills different from fine-tuning?
 
@@ -409,7 +387,7 @@ No. Skills are text instructions — the AI reads and follows them like a recipe
 
 ### Can I use these skills with multiple IDEs at the same time?
 
-Yes! Use the `install.sh` script or the all-in-one setup script above to configure skills for all your IDEs simultaneously. Skills are just files — they work across any compatible agent.
+Yes. Use the `install.sh` script or the all-in-one setup script above to configure skills for all your IDEs simultaneously. Skills are just files — they work across any compatible agent.
 
 ---
 
@@ -418,7 +396,7 @@ Yes! Use the `install.sh` script or the all-in-one setup script above to configu
 | Category | Count | Highlights |
 |----------|-------|------------|
 | 🎨 Creative & Design | 7 | algorithmic-art, frontend-design, ui-ux-pro-max |
-| 📄 Document Skills | 7 | docx, pdf, pptx, xlsx |
+| 📄 Document Skills | 3 | doc-coauthoring, internal-comms, github-release-assistant |
 | 📝 Obsidian Knowledge | 5 | obsidian-helper, obsidian-bases, project-to-obsidian |
 | 🛠️ Development | 6 | mcp-builder, webapp-testing, skill-creator |
 | 🔍 SEO & Performance | 2 | google-official-seo-guide, web-performance-seo |
@@ -464,19 +442,30 @@ Quality requirements:
 
 ---
 
-## 📜 License
+## 📜 Sources and Licenses
 
-MIT License — see [LICENSE](LICENSE) for details.
+The `skillctl` CLI, installer and catalog are released under the [MIT License](LICENSE). Individual skills keep the terms of their original authors. The main upstream sources are:
+
+| Source | Skills here |
+|---|---|
+| [anthropics/skills](https://github.com/anthropics/skills) | Document, creative and developer skills such as `mcp-builder` and `doc-coauthoring` |
+| [obra/superpowers](https://github.com/obra/superpowers) | Planning, debugging and agent workflow skills such as `systematic-debugging` |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | The skills under `vercel/` |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `ui-ux-pro-max` |
+
+**Not included:** Anthropic's `docx`, `pdf`, `pptx` and `xlsx` skills. [Their license](https://github.com/anthropics/skills/blob/main/skills/docx/LICENSE.txt) does not allow redistribution, so get them from the official repository.
+
+If you wrote one of these skills and want the credit corrected, please open an issue.
 
 ---
 
 ## ⭐ Star History
 
-<a href="https://star-history.com/#ZhanlinCui/Ultimate-Agent-Skills-Collection&Date">
+<a href="https://star-history.com/#MavCui/Agent-Skills-Hunter&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=ZhanlinCui/Ultimate-Agent-Skills-Collection&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=MavCui/Agent-Skills-Hunter&type=Date" />
  </picture>
 </a>
 
@@ -492,13 +481,3 @@ MIT License — see [LICENSE](LICENSE) for details.
 - [OpenAI Codex Skills](https://developers.openai.com/codex/skills)
 - [Google Antigravity Skills](https://antigravity.google/docs/skills)
 - [Model Context Protocol Documentation](https://modelcontextprotocol.io/)
-
----
-
-<div align="center">
-
-**Made with ❤️ for the AI Agent Community**
-
-*The Ultimate Production-Ready Agent Skills Library*
-
-</div>
