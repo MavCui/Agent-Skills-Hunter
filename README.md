@@ -6,9 +6,9 @@
 
 **English** · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md)
 
-**47 agent skills in one repository. Switch each one on or off, per IDE.**
+**48 agent skills in one repository. Switch each one on or off, per IDE.**
 
-Most skill lists are lists of links. This one holds the skills themselves: 47 folders with their `SKILL.md`, scripts and references, plus a small CLI that connects them to ten coding agents.
+Most skill lists are lists of links. This one holds the skills themselves: 48 folders with their `SKILL.md`, scripts and references, plus a small CLI that connects them to ten coding agents.
 
 <p align="center">
   <img src="./assets/figure-periodic-table.svg" alt="Periodic table of the 47 skills in 11 groups: design 7, build 6, plan 5, quality 5, Obsidian 5, connect 5, agents 4, docs 3, Vercel 3, Git 2 and SEO 2. Thirteen skills include a scripts folder." width="100%">
@@ -35,7 +35,7 @@ $ ./skillctl status cursor
 
 Skill Status by IDE
 
-  cursor          46 / 47 enabled
+  cursor          47 / 48 enabled
 ```
 
 Each skill is linked, not copied, so `update` refreshes every IDE at once. Your other IDEs keep their own selection.
@@ -66,7 +66,7 @@ mkdir -p ~/.cursor && ln -sf ~/.agents/skills ~/.cursor/skills
 | An API your agent should reach | [`mcp-builder`](./dev/mcp-builder/) | build an MCP server for it |
 | An interface that looks generic | [`frontend-design`](./creative/frontend-design/) | commit to one clear visual direction |
 
-## All 47 skills
+## All 48 skills
 
 Open a group to see each skill and what comes with it.
 
@@ -147,11 +147,12 @@ Open a group to see each skill and what comes with it.
 </details>
 
 <details>
-<summary><strong>Debugging & Quality</strong> · 5</summary>
+<summary><strong>Debugging & Quality</strong> · 6</summary>
 
 | Skill | Description | Includes |
 |-------|-------------|----------|
 | **[systematic-debugging](./quality/systematic-debugging/)** | Systematic approach to debugging: root cause analysis before fixes | `scripts` `references` |
+| **[job-feed-pagination](./quality/job-feed-pagination/)** | Check for duplicate job IDs, repeated cursors and early stops across pages |
 | **[test-driven-development](./quality/test-driven-development/)** | TDD workflow: write tests first, then implementation | `templates` |
 | **[verification-before-completion](./quality/verification-before-completion/)** | Verify work is complete before claiming success | |
 | **[receiving-code-review](./quality/receiving-code-review/)** | Handle code review feedback with technical rigor | |
@@ -346,7 +347,7 @@ Agent Skills are instruction files that teach AI assistants how to do specific t
 
 #### How is this different from other skill collections?
 
-Most collections are **link directories** — they list links to external repositories. This collection contains **47 complete skills** with scripts, templates, and reference documentation. Clone once and you have everything ready to use.
+Most collections are **link directories** — they list links to external repositories. This collection contains **48 complete skills** with scripts, templates, and reference documentation. Clone once and you have everything ready to use.
 
 #### How are Agent Skills different from fine-tuning?
 
