@@ -15,7 +15,7 @@ print_banner() {
     echo ""
     echo -e "${CYAN}╔══════════════════════════════════════════════════╗${NC}"
     echo -e "${CYAN}║  ${BLUE}Agent Skills Hunter Installer${CYAN}                    ║${NC}"
-    echo -e "${CYAN}║  ${NC}47 Skills for AI Agents${CYAN}                          ║${NC}"
+    echo -e "${CYAN}║  ${NC}48 Skills for AI Agents${CYAN}                          ║${NC}"
     echo -e "${CYAN}╚══════════════════════════════════════════════════╝${NC}"
     echo ""
 }

@@ -14,7 +14,7 @@ This catalog provides multiple ways to discover the right skill for your needs.
 | 🛠️ Development | mcp-builder, webapp-testing, web-artifacts-builder, skill-creator, deploying-to-production, internationalizing-websites | 6 |
 | 🔍 SEO & Performance | google-official-seo-guide, web-performance-seo | 2 |
 | 🧠 Planning & Workflow | planning-with-files, writing-plans, executing-plans, brainstorming, chat-compactor | 5 |
-| 🐛 Debugging & Quality | systematic-debugging, test-driven-development, verification-before-completion, receiving-code-review, requesting-code-review | 5 |
+| 🐛 Debugging & Quality | systematic-debugging, test-driven-development, verification-before-completion, receiving-code-review, requesting-code-review, job-feed-pagination | 6 |
 | 🤖 Agent Orchestration | dispatching-parallel-agents, subagent-driven-development, using-superpowers, writing-skills | 4 |
 | 🔧 Git & Workflow | using-git-worktrees, finishing-a-development-branch | 2 |
 | 🔗 Integration | notebooklm, x-article-publisher, doc-sync-tool, daily-news, web-access | 5 |
@@ -86,7 +86,7 @@ These skills include executable helper scripts:
 
 ## By Agent Compatibility
 
-All 47 skills are compatible with any agent that supports the SKILL.md standard. Supported tools and paths:
+All 48 skills are compatible with any agent that supports the SKILL.md standard. Supported tools and paths:
 
 | Agent | All Skills | Notes |
 |-------|-----------|-------|
@@ -153,7 +153,7 @@ All 47 skills are compatible with any agent that supports the SKILL.md standard.
 
 | Metric | Value |
 |--------|-------|
-| Total Skills | 47 |
+| Total Skills | 48 |
 | Skills with a `scripts/` directory | 13 |
 | Skills with Templates | 13 |
 | Skills with References | 7 |
